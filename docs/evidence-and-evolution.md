@@ -3149,6 +3149,17 @@ Nadbytočné rezervácie, ktoré účastník cestou vytvorí (napr. opustené
 
 **Metóda / metódy, ktoré sa naozaj vykonajú na C12:** určí cvičiaci.
 
+**Ak sa s tým istým účastníkom vykoná viac metód** (reset medzi nimi platí
+ďalej), poradie je **B → A alebo D → C**:
+
+- **B prvá** — sonda meria, ako účastník chápe stavy, a A aj D by ho
+  naučili, že vytvorenie je iba `DRAFT`,
+- **C posledná** — karta C prezrádza, že spektrometer vyžaduje súhlas
+  vedúceho (to, čo sonda B nesmie prezradiť), a tím v nej predvedie
+  kolíziu `409 OVERLAP`, na ktorú má účastník v D naraziť sám,
+- **A aj D** — tá, ktorá ide druhá, už nie je prvé stretnutie so systémom;
+  zapíše sa to k jej výsledku ako limit.
+
 **Na C12 priniesť:** notebook s Dockerom a funkčným prostredím, vytlačené
 karty (po jednej) a časť README *Operácie*, prázdne formuláre z tejto časti.
 Pred príchodom účastníka: `docker compose up -d --wait db`, `uvicorn
