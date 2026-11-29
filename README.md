@@ -427,6 +427,43 @@ neotvára. Dotaz na prekryv nemá index a jeho čas rastie s celou tabuľkou —
 riziko **R-08**. Review na druhom stroji verdikt potvrdilo; ošetrením R-08 je
 index `(instrument_id, ends_at)`, nie iba `(instrument_id)`.
 
+## C11 — Plán validácie A–D
+
+Štyri pripravené spôsoby validácie nad tým, čo SWI-LAB naozaj má (API
+a `/docs`): A — pozorované úlohy, B — rozhovor so sondou, C — scenárové
+akceptačné posúdenie, D — krátky pilot. Ktorá metóda sa vykoná na C12, určí
+cvičiaci; **výsledky sú do C12 prázdne (`NOT RUN`)**.
+
+- interný protokol tímu: [evidence, časť C11](docs/evidence-and-evolution.md#c11--plán-validácie-ad-príprava-výsledky-not-run)
+- karty pre účastníka (tlačia sa po jednej): [docs/c11-karty-ucastnika.md](docs/c11-karty-ucastnika.md)
+
+Príprava pred každým účastníkom a metódou:
+
+```bash
+docker compose up -d --wait db
+uvicorn swilab.main:app
+python scripts/c11_seed.py reset    # iba dáta C11; na konci "POCIATOCNY STAV OK"
+```
+
+Overenie skutočného stavu po hlásení „hotovo" (SQL, iba čítanie):
+
+```bash
+python scripts/c11_seed.py stav
+```
+
+Počas sedenia nespúšťaj `pytest` — tabuľky tej istej databázy zmaže.
+
+## C11 Definition of Done
+
+- [x] spoločné informácie raz: verzia, rola a účel, rozhranie, prostredie
+  a reset, nezávislé overenie, proxy a limity
+- [x] metódy A–D s validačnou otázkou, postupom, kartou, vopred danými
+  kritériami, dôkazom a limitom
+- [x] karty účastníka oddelené od interného protokolu, bez postupu a oracle
+- [x] testovacie dáta a reset (`scripts/c11_seed.py`) overené na `ea55a6f`
+  — úlohy z kariet sa nevykonali
+- [x] výsledky `NOT RUN`, žiadny PASS pred C12
+
 ## Dokumentácia
 
 - [docs/specification.md](docs/specification.md) — špecifikácia správania, baseline v0.4
@@ -434,4 +471,4 @@ index `(instrument_id, ends_at)`, nie iba `(instrument_id)`.
 - [docs/change-impact-c02.md](docs/change-impact-c02.md) — analýza dopadu zmeny (schvaľovanie)
 - [docs/intent-and-change.md](docs/intent-and-change.md) — Project Frame, future pressure, C08 Change Request `CR-08`
 - [docs/architecture-and-decisions.md](docs/architecture-and-decisions.md) — stack, vrstvy, rozhodnutia, architektúra C03 (ADR-01), detailed design C05
-- [docs/evidence-and-evolution.md](docs/evidence-and-evolution.md) — C01 spike, evidence C02, C03, C05, C07 (nálezy, register rizík), C08 (baseline, test cases), C09 (CI, release), C10 (prevádzka a logy) a I-02 (meranie ADR-01)
+- [docs/evidence-and-evolution.md](docs/evidence-and-evolution.md) — C01 spike, evidence C02, C03, C05, C07 (nálezy, register rizík), C08 (baseline, test cases), C09 (CI, release), C10 (prevádzka a logy), I-02 (meranie ADR-01) a C11 (plán validácie)

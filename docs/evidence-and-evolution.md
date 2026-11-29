@@ -2889,3 +2889,257 @@ potom trvá 0,03 ms pri oboch objemoch a p95 ostáva okolo 155 ms.
 4. **Spomalenie suseda — vysvetlené poolom** (pokus B). Akcia nevzniká.
 5. **Druhý stroj — K-1 až K-3 PASS**, hranice nižšie (140 a 850 000).
    ADR-01 sa neotvára.
+
+## C11 — Plán validácie A–D (príprava; výsledky `NOT RUN`)
+
+Štyri pripravené spôsoby validácie SWI-LAB nad tým, čo produkt **naozaj
+má**: päť operácií cez HTTP API a interaktívnu dokumentáciu `/docs`. Nová
+funkcia, GUI ani cloud nepribudli. Ktorá metóda (alebo kombinácia) sa vykoná
+na C12, určí cvičiaci. **Skutočné výsledky sú prázdne až do C12.**
+
+Kde čo leží:
+
+- táto časť — **interný protokol tímu**: spoločné informácie, počiatočný
+  stav, kritériá, pravidlá pomoci, overenie, limity a prázdne formuláre.
+  Účastník ju nevidí,
+- [`docs/c11-karty-ucastnika.md`](c11-karty-ucastnika.md) — **karty pre
+  účastníka**: rola, cieľ a prístup. Bez postupu, bez očakávaného stavu, bez
+  SQL. Tlačia sa a odovzdávajú po jednej,
+- `scripts/c11_seed.py` — testovacie dáta, reset a overenie skutočného stavu
+  (interné).
+
+### Spoločné informácie
+
+| Položka | Náš údaj |
+| ------- | -------- |
+| **Tím / repozitár** | SWI-LAB — Tomáš Krišica, Tomáš Hrubý; [github.com/thspowered/SWI-LAB](https://github.com/thspowered/SWI-LAB) |
+| **Verzia / commit** | Aplikácia 0.4.1, kód [`ea55a6f`](https://github.com/thspowered/SWI-LAB/commit/ea55a6f) — posledný commit, ktorý menil `src/`. Plán je v commite, ktorým sa táto časť dostala do `main` (`git log -- docs/c11-karty-ucastnika.md`). Ak sa kód pred C12 zmení, na C12 sa zapíše nový commit. |
+| **Cieľová rola a skutočný účel** | Systém slúži študentom a doktorandom, ktorí potrebujú obmedzený laboratórny prístroj na konkrétny čas, a vedúcim laboratória, ktorí schvaľujú drahé prístroje (Project Frame). Produkt má dnes **iba HTTP API**, preto sú roly vo validácii: vývojár fakultného portálu, ktorý systém napája a skúša ho za študenta (A); študent, ktorý kým nie je portál, používa API priamo (B, D); zástupca vedúceho laboratória, ktorý posudzuje scenáre (C). **Hlavný cieľ používateľa:** mať prístroj naozaj zabezpečený, teda rezerváciu v stave `CONFIRMED` — nie iba vytvorenú (`DRAFT`) a nie čakajúcu na rozhodnutie (`PENDING_APPROVAL`). |
+| **Podporované rozhranie a bežná dokumentácia** | HTTP API na notebooku tímu, v prehliadači stránka `/docs` (Swagger UI generovaný z kódu), z ktorej sa operácie volajú priamo. Vytlačená časť README *Operácie (baseline v0.4)*. Účastník nedostane špecifikáciu, diagramy, kód, skripty ani túto časť. **Čo produkt nemá** a účastník na to môže naraziť: prihlasovanie (identita je UUID v požiadavke, BR-06), zoznam prístrojov, zoznam ani detail rezervácií (TBD-09) — ID prístrojov a účtu dostane na karte a ID svojej rezervácie má iba z odpovede; oznámenia (TBD-03, I-01). |
+| **Prostredie, testovacie dáta, prístupy a reset** | Notebook tímu, spustenie podľa README: `docker compose up -d --wait db`, `uvicorn swilab.main:app`. Aplikácia počúva iba na `127.0.0.1`, takže účastník pracuje v prehliadači na notebooku tímu. Pred každým účastníkom a pred každou metódou `python scripts/c11_seed.py reset`: zmaže a znova vloží **iba** dáta C11 (tabuľka nižšie) a overí počiatočný stav. Nikdy počas úlohy. Počas sedenia nespúšťať `pytest`, lebo tabuľky tej istej databázy zmaže. Termíny sú v januári 2027 v čase laboratória (Praha, UTC+01:00); termíny jednotlivých metód sa neprekrývajú. |
+| **Ako nezávisle overíme stav produktu** | `python scripts/c11_seed.py stav` (alebo `stav --id <UUID>`) — SQL novým spojením, iba čítanie: každá rezervácia C11 s ID, prístrojom, vlastníkom, intervalom v čase laboratória aj v UTC, stavom a termínom rozhodnutia, plus kontrola BR-02 rovnakým dotazom ako v C08 a C10. Dostupnosť overí tím sám cez `GET /instruments/{id}/availability`. Odpoveď, ktorú videl účastník, **nie je dôkaz**: `201` pri vytvorení znamená `DRAFT`. Kontroluje sa ID, prístroj, vlastník, čas aj stav. |
+| **Kto môže byť proxy účastníkom, limity reprezentativnosti** | Študent z iného tímu predmetu SWI. Ako študent patrí do skutočnej cieľovej skupiny (B, D). Vývojár portálu (A) ani vedúci laboratória (C) však nie je — tam je to iba proxy rola. **Hlavný limit:** sám robí rezervačný systém v tom istom predmete, takže pojmy ako `DRAFT` alebo potvrdenie pozná lepšie než nováčik a ťažkosti skôr podhodnotí. Jeden účastník, situácia na cvičení — závery sa nezovšeobecňujú. |
+
+**Testovacie dáta** (`scripts/c11_seed.py`, ID začínajú `c1100000-0000-0000-0000-0000000`):
+
+| ID (koniec) | Čo | Použitie |
+| ----------- | -- | -------- |
+| `a0001` | Mikroskop Olympus BX53, `MICROSCOPE`, B2.10, bez schvaľovania | A1, C1, D |
+| `a0002` | Spektrometer Bruker Alpha II, `SPECTROMETER`, B2.14, **so schvaľovaním** | B (sonda), C2 |
+| `a0003` | Centrifúga Eppendorf 5810, `CENTRIFUGE`, B2.12, bez schvaľovania | A2 |
+| `b0001` | Študent – účastník, `STUDENT`, certifikáty na všetky tri kategórie do 30. 6. 2027 | účet účastníka |
+| `b0002` | Iný študent, `STUDENT`, rovnaké certifikáty | vlastník obsadeného termínu v D; kolízia v C1 (tím) |
+| `b0003` | Vedúci laboratória, `SUPERVISOR` | schválenie v C2 (tím) |
+| `d0001` | `CONFIRMED` — centrifúga, účastník, po 11. 1. 2027 14:00–15:00 | A2 |
+| `d0002` | `CONFIRMED` — mikroskop, iný študent, št 14. 1. 2027 10:00–11:00 | D (obsadený termín) |
+
+Termíny podľa metód: **A1** po 11. 1. 10:00–11:00, mikroskop (voľný) ·
+**B** ut 12. 1. 9:00–10:00, spektrometer (voľný) · **C1** st 13. 1.
+10:00–11:00, mikroskop · **C2** st 13. 1. 13:00–14:00, spektrometer ·
+**D** št 14. 1., mikroskop (10:00–11:00 obsadené, 11:00–12:00 a 13:00–14:00
+voľné).
+
+**Pravidlá pomoci (všetky metódy):** vysvetliť zadanie karty alebo bežnú
+dokumentáciu áno. Prezradiť konkrétnu operáciu, pole alebo ďalší krok je
+**navádzajúca pomoc** a zapíše sa s časom. Technická porucha (aplikácia
+nebeží) sa opraví a zapíše zvlášť, pomoc to nie je. Na hlásenie „hotovo"
+nadviaže vždy tá istá neutrálna otázka: **„Čo teraz študent má?"**
+(v B a D: „Čo teraz máte?").
+
+**Kategórie výsledku úlohy (stanovené vopred):**
+
+- **ÚSPECH** — readback spĺňa kritérium, účastník hlási hotovo a výsledok opíše
+  zhodne so stavom, bez navádzajúcej pomoci,
+- **ÚSPECH S POMOCOU** — ako úspech, ale s navádzajúcou pomocou,
+- **NESPRÁVNE PRESVEDČENIE** — účastník hlási hotovo, ale readback kritérium
+  nespĺňa (napr. `DRAFT`, čas posunutý o hodinu kvôli pásmu, iný prístroj).
+  Toto je pre validáciu najdôležitejšie zistenie,
+- **NEDOKONČENÉ** — účastník sa vzdá alebo uplynie časový limit.
+
+Nadbytočné rezervácie, ktoré účastník cestou vytvorí (napr. opustené
+`DRAFT`), neúspechom nie sú; zapíšu sa ako zistenie.
+
+### A — Pozorované používateľské úlohy
+
+- **Validačná otázka:** Zvládne vývojár, ktorý SWI-LAB nepozná, iba
+  s README a `/docs` zabezpečiť študentovi prístroj tak, že je rezervácia
+  naozaj záväzná — a vie správne povedať, či záväzná je?
+- **Karta účastníka:** karta A (úlohy A1 a A2 sú iba cieľ, nie návod).
+- **Počiatočný stav a testovacie dáta:** po resete. A1: mikroskop je
+  v pondelok 11. 1. 10:00–11:00 voľný. A2: `d0001` je `CONFIRMED` a patrí
+  účtu účastníka. A2 nepotrebuje nič z A1 (iný prístroj, vlastná rezervácia
+  zo seedu), poradie úloh je ľubovoľné. Limit 15 min na úlohu.
+- **Čo zaznamenáme:** čas začiatku a hlásenia „hotovo", poradie volaných
+  operácií (pozorovaním obrazovky), chybové odpovede (HTTP status a `code`),
+  zastavenia dlhšie ako 30 s, pomoc (druh a čas), presné slová pri hlásení
+  „hotovo" a odpoveď na „Čo teraz študent má?".
+- **Predom daný úspech:**
+  - **A1:** existuje rezervácia účtu `b0001` na mikroskop `a0001`
+    s intervalom po 11. 1. 2027 10:00–11:00 v čase laboratória
+    (09:00Z–10:00Z) v stave `CONFIRMED`; účastník ju hlási ako hotovú a opíše
+    ju ako záväznú; bez navádzajúcej pomoci. Čas je doplnková metrika.
+  - **A2:** `d0001` je `CANCELLED` a `GET availability` centrifúgy pre po 11. 1.
+    14:00–15:00 vráti `AVAILABLE`; účastník hlási hotovo; bez navádzajúcej
+    pomoci.
+- **Nezávislý oracle / readback:** `c11_seed.py stav` hneď po hlásení
+  „hotovo" — podľa ID z obrazovky účastníka, ak ho má, inak podľa prístroja
+  a času. Pri A2 navyše dostupnosť. Text odpovede v `/docs` sa nepočíta.
+- **Čo metóda nedokáže:** úspešnosť budúcich vývojárov ani študentov;
+  príčinu zaváhania (z pozorovania je to iba hypotéza); použiteľnosť budúceho
+  portálu — `/docs` je nástroj pre vývojárov, nie rozhranie pre študenta.
+
+**Formulár záznamu (vyplní sa na C12):**
+
+| Úloha | Čas / pozorované akcie | Chyby | Pomoc | Slová pri „hotovo" a čo si účastník myslí | Skutočný readback | Kategória a interpretácia |
+| ----- | ---------------------- | ----- | ----- | ----------------------------------------- | ----------------- | ------------------------- |
+| A1 | *nezistené* | *nezistené* | *nezistené* | *nezistené* | **NOT RUN** | *až po vykonaní* |
+| A2 | *nezistené* | *nezistené* | *nezistené* | *nezistené* | **NOT RUN** | *až po vykonaní* |
+
+### B — Štruktúrovaný rozhovor a použitie
+
+- **Validačná otázka:** Čo pre študenta znamená „prístroj mám zabezpečený"
+  a zodpovedá tomu, ako SWI-LAB rozlišuje stavy — najmä rezerváciu, ktorá
+  čaká na súhlas vedúceho a má termín rozhodnutia?
+- **Nenavádzajúce otvorené otázky (päť):**
+  1. „Ako dnes zisťujete, že máte prístroj v laboratóriu naozaj pre seba?"
+  2. „Čo potrebujete vedieť predtým, než prídete na meranie, aby ste mali
+     istotu?"
+  3. „Čo by ste čakali, keby o vašom termíne musel ešte niekto rozhodnúť?"
+  4. „Čo sa u vás deje, keď sa termín zmení alebo ho už nepotrebujete?"
+  5. „Kedy by ste takýto systém prestali používať a vrátili sa k tomu, ako
+     to robíte dnes?"
+
+  Pravidlá: pýtať sa v tomto poradí; doplňujúce otázky iba „Môžete uviesť
+  príklad?" a „Čo tým myslíte?"; odpovede nehodnotiť; **pred sondou nepomenovať
+  stavy systému** (`DRAFT`, `PENDING_APPROVAL`, schvaľovanie). Žiadne
+  sugestívne otázky typu „Mätie vás stav DRAFT?".
+- **Nadväzujúca sonda s produktom:** karta B — spektrometer na utorok 12. 1.
+  9:00–10:00, limit 10 min. Neprezradiť, že spektrometer vyžaduje súhlas
+  vedúceho, ani slovo „potvrdenie". Po hlásení „hotovo" otázka „Čo teraz
+  máte?".
+- **Spôsob záznamu výrokov a očakávaní:** ku každej otázke krátky doslovný
+  výrok a jedna veta, aké očakávanie z neho vyplýva. **Oddelene** od toho
+  priebeh sondy (operácie, chyby, pomoc, slová pri „hotovo", odpoveď na „Čo
+  teraz máte?") a readback. Názor sa neprevádza na PASS/FAIL.
+- **Čo porovnáme (stanovené vopred):** očakávanie z otázok 2 a 3 s tým, čo
+  účastník po sonde povie, že má, a so skutočným stavom. Skutočný stav po
+  dokončenej sonde má byť `PENDING_APPROVAL` s termínom rozhodnutia
+  48 h od podania (začiatok rezervácie je neskôr). Zhoda alebo nezhoda sa
+  zapíše ako zistenie — napr. účastník povie „mám to" a stav je
+  `PENDING_APPROVAL`.
+- **Ako zvlášť skontrolujeme tvrdenie o dokončení:** `c11_seed.py stav` po
+  sonde — prístroj `a0002`, vlastník `b0001`, ut 12. 1. 9:00–10:00, stav
+  a termín rozhodnutia.
+- **Čo metóda nedokáže:** funkčnosť produktu (odpovede ju nedokazujú); ako
+  časté sú očakávania medzi študentmi (jeden účastník); skutočné potreby
+  vedúceho laboratória.
+
+**Formulár záznamu (vyplní sa na C12):**
+
+| Otázka / časť | Doslovný výrok | Očakávanie, ktoré z neho vyplýva |
+| ------------- | -------------- | -------------------------------- |
+| 1 – 5 | *nezistené* | *nezistené* |
+| sonda — priebeh a slová pri „hotovo" | *nezistené* | — |
+| sonda — skutočný readback | **NOT RUN** | — |
+| porovnanie očakávania a stavu | *až po vykonaní* | — |
+
+### C — Scenárové akceptačné posúdenie
+
+- **Validačná otázka:** Sú dva dôležité scenáre laboratória prijateľné pre
+  zamýšľané použitie a máme dôkaz zo stavu produktu, že ich systém naozaj
+  zvláda?
+
+| Scenár / používateľský význam | Predom dané akceptačné podmienky | Karta pre účastníka / námietky | Ako overíme reálny výsledok |
+| ----------------------------- | -------------------------------- | ------------------------------ | --------------------------- |
+| **C1: Zabezpečiť si mikroskop na meranie.** Študent má mať istotu, že prístroj je jeho, a nikto iný si ho v tom čase nevezme. | (1) Rezervácia účtu `b0001` na mikroskop `a0001` st 13. 1. 2027 10:00–11:00 (09:00Z–10:00Z) je `CONFIRMED`. (2) Dostupnosť pre ten interval vráti `UNAVAILABLE`, `reason` `CONFIRMED` a ID tejto rezervácie. (3) Rezervácia iného študenta na ten istý interval sa vytvoriť dá (`DRAFT`), ale jej potvrdenie skončí `409 OVERLAP` a ostane `DRAFT`. (4) BR-02 bez prekryvu. | Karta C. Účastník C1 vykoná sám za študenta. Body (2) a (3) potom predvedie tím v `/docs` za iného študenta (`b0002`), účastník sa pozerá. Otázky 1–4 z karty. | `c11_seed.py stav` po kroku účastníka a po kroku tímu; dostupnosť cez API; BR-02 v tom istom výpise. |
+| **C2: Drahý prístroj so súhlasom vedúceho.** Spektrometer smie študent použiť iba so súhlasom vedúceho; kým vedúci nerozhodne, prístroj nemá dostať nikto iný a žiadosť nemá držať prístroj donekonečna. | (1) Po potvrdení je rezervácia na spektrometer `a0002` st 13. 1. 13:00–14:00 `PENDING_APPROVAL` a odpoveď aj readback majú termín rozhodnutia = čas podania + 48 h. (2) Kým čaká, dostupnosť pre ten interval vráti `UNAVAILABLE`, `reason` `PENDING_APPROVAL`. (3) Po schválení vedúcim (`b0003`) je `CONFIRMED`. (4) Ak vedúci nerozhodne do termínu, žiadosť prepadne (`EXPIRED`) a prístroj sa uvoľní — **naživo nevykonateľné** (48 h); doklad je TC-C08-03 a testy CR-08 (evidence C09), účastník to posúdi iba z opisu. | Karta C. Celý scenár vykoná tím (žiadosť za študenta `b0001`, schválenie za vedúceho `b0003`), účastník sa pozerá a posudzuje. Otázky 1–4 z karty. | `c11_seed.py stav` po žiadosti a po schválení; dostupnosť cez API medzi nimi. Bod (4) sa naživo neoveruje. |
+
+- **Ako účastník posúdi vhodnosť:** po každom scenári otázky 1–4 z karty C.
+  Odpoveď na otázku 4 sa zapíše v jednej z troch podôb — *prijateľné*,
+  *prijateľné s podmienkou (akou)*, *neprijateľné (prečo)*. Súhlas, námietka
+  a nezodpovedaný predpoklad sa zapisujú **oddelene** od vykonania
+  a readbacku. Interná poznámka, ktorú účastník nedostane: vedúci sa
+  o žiadosti nedozvie (I-01). Ak to účastník namietne, zapíše sa to ako
+  námietka a nevyvracia sa.
+- **Čo metóda nedokáže:** formálne prevzatie zákazníkom — študent nie je
+  vedúci laboratória; potvrdenie hodnoty 48 h — tá je predpoklad tímu za
+  rolu vedúceho (CA-1) a názor proxy je iba vstup; pokrytie všetkých prípadov
+  — jedna skúška každého scenára, súbeh je overený inak (I-02).
+
+**Formulár záznamu (vyplní sa na C12):**
+
+| Scenár | Vykonanie a readback | Odpovede 1–3 | Posúdenie (otázka 4) | Námietky / nejasné predpoklady |
+| ------ | -------------------- | ------------ | -------------------- | ------------------------------ |
+| C1 | **NOT RUN** | *nezistené* | *nezistené* | *nezistené* |
+| C2 | **NOT RUN** | *nezistené* | *nezistené* | *nezistené* |
+
+### D — Krátky pilot
+
+- **Validačná otázka:** Zvládne študent so SWI-LAB súvislú zmenu svojho
+  plánu — obsadený termín a potom presun merania — nielen jeden izolovaný
+  krok?
+- **Karta účastníka:** karta D (súvislý príbeh) a lístok D2 (správa počas
+  príbehu).
+- **Počiatočné podmienky, dĺžka a bežná dokumentácia:** po resete; mikroskop
+  vo štvrtok 14. 1. 2027: 10:00–11:00 obsadené rezerváciou `d0002` iného
+  študenta, 11:00–12:00 a 13:00–14:00 voľné. Účastník obsadenosť vopred
+  nepozná. Dĺžka 20–25 min, dokumentácia ako vždy.
+- **Čo sa má v príbehu postupne zmeniť:** (1) želaný termín 10:00–11:00 je
+  obsadený — systém to oznámi sám (`UNAVAILABLE` pri kontrole dostupnosti
+  alebo `409 OVERLAP` pri potvrdení); (2) keď účastník nahlási, že má
+  dopoludnie hotové, najneskôr však v 12. minúte, tím odovzdá lístok D2:
+  meranie sa presúva na 13:00–14:00 a dopoludňajší termín má byť voľný pre
+  iných.
+- **Čo a kedy budeme pozorovať:**
+
+  | Fáza | Čo sledujeme | Overenie stavu |
+  | ---- | ------------ | -------------- |
+  | 1 — zabezpečiť dopoludnie | či zistí, že 10:00–11:00 je obsadené, ako to pochopí a či nájde iný voľný dopoludňajší termín; či si poznačí ID svojej rezervácie | po hlásení „hotovo": práve jedna `CONFIRMED` rezervácia `b0001` na mikroskop vo štvrtok, jedna hodina s koncom najneskôr 12:00, bez prekryvu s 10:00–11:00; `d0002` nezmenená `CONFIRMED` |
+  | 2 — presun (lístok D2) | či vie, že dopoludňajšiu rezerváciu treba zrušiť, či na to má jej ID, a či zabezpečí 13:00–14:00 | dopoludňajšia rezervácia (to isté ID) `CANCELLED`, nová `CONFIRMED` 13:00–14:00 |
+  | 3 — kontrola | či si výsledok overí bežným spôsobom (napr. dostupnosťou) | dostupnosť dopoludnia `AVAILABLE` okrem `d0002`, 13:00–14:00 `UNAVAILABLE` s ID účastníka; BR-02 bez prekryvu |
+
+  Každá fáza sa vyhodnotí podľa kategórií výsledku (úspech, úspech
+  s pomocou, nesprávne presvedčenie, nedokončené).
+- **Aký skutočný stav overíme v kľúčových bodoch:** `c11_seed.py stav` po
+  fáze 1 a po fáze 2, dostupnosť cez API po fáze 2 (tabuľka vyššie).
+- **Dve otázky na záverečný debrief:** „Kde ste si museli niečo domýšľať?"
+  a „Čo by vám chýbalo, keby ste systém takto používali v bežnom dni?"
+- **Čo sa v simulácii nedá dokázať:** skutočná prevádzka laboratória ani
+  dlhodobá použiteľnosť; spoľahlivosť a kapacita (meraná inak, I-02);
+  rozhranie budúceho portálu; oznámenia, ktoré systém nemá. Jeden účastník,
+  20 minút, umelá situácia.
+
+**Formulár záznamu (vyplní sa na C12):**
+
+| Fáza | Čas / pozorované akcie | Pomoc | Slová pri „hotovo" a čo si účastník myslí | Skutočný readback | Kategória a interpretácia |
+| ---- | ---------------------- | ----- | ----------------------------------------- | ----------------- | ------------------------- |
+| 1 | *nezistené* | *nezistené* | *nezistené* | **NOT RUN** | *až po vykonaní* |
+| 2 | *nezistené* | *nezistené* | *nezistené* | **NOT RUN** | *až po vykonaní* |
+| 3 | *nezistené* | *nezistené* | *nezistené* | **NOT RUN** | *až po vykonaní* |
+| debrief | *nezistené* | — | — | — | — |
+
+### Pred C12
+
+- [x] **Každá metóda zodpovedá skutočnej aplikácii** — operácie OP-01 až
+  OP-05 cez `/docs`; žiadna nová funkcia. Čo produkt nemá (prihlasovanie,
+  čítacie operácie, oznámenia), je uvedené v spoločných informáciách.
+- [x] **Účastnícke podklady neobsahujú skrytý postup ani oracle** — karty sú
+  v samostatnom súbore, bez operácií, stavov a SQL.
+- [x] **Interné očakávania sú stanovené vopred** a pri hlásenom dokončení je
+  readback (`c11_seed.py stav`).
+- [x] **Aplikáciu a seed dáta možno bezpečne pripraviť** — overené
+  2026-11-29 na kóde `ea55a6f` (macOS, Python 3.12.13 z
+  `requirements-dev.lock`, PostgreSQL 16): spustenie podľa README, `/health`
+  `ok`, `/docs` `200`, `reset` dvakrát po sebe `POČIATOČNÝ STAV OK`. Žiadna
+  úloha z kariet sa pri tom nevykonala.
+- [x] **Limity všetkých štyroch metód a účastníka** sú uvedené.
+- [x] **Plán je uložený pod verziou** — commit, ktorým sa táto časť dostala
+  do `main`.
+- [x] **Skutočné výsledky sú prázdne (`NOT RUN`).**
+
+**Metóda / metódy, ktoré sa naozaj vykonajú na C12:** určí cvičiaci.
+
+**Na C12 priniesť:** notebook s Dockerom a funkčným prostredím, vytlačené
+karty (po jednej) a časť README *Operácie*, prázdne formuláre z tejto časti.
+Pred príchodom účastníka: `docker compose up -d --wait db`, `uvicorn
+swilab.main:app`, `python scripts/c11_seed.py reset`.
