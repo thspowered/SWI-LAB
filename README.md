@@ -463,7 +463,7 @@ Počas sedenia nespúšťaj `pytest` — tabuľky tej istej databázy zmaže.
 - [x] testovacie dáta a reset (`scripts/c11_seed.py`) overené na `ea55a6f`
   — úlohy z kariet sa nevykonali
 - [x] výsledky `NOT RUN`, žiadny PASS pred C12
-- [ ] plán pod tagom `c11-plan-validacie` — pridá sa na merge commit PR #19
+- [x] plán pod tagom `c11-plan-validacie` — merge commit PR #19 (`bad9a8d`)
 
 ## Dokumentácia
 
