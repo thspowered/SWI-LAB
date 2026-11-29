@@ -1308,9 +1308,17 @@ plán skóre neznižuje.
   v CP2 cez TBD-09 alebo TBD-03 (issue I-01).
 - **Opatrenie / owner / termín:** lehota viditeľná v odpovedi potvrdenia
   (AC-06). Owner: tím.
-- **Dôkaz účinnosti:** žiadny — **PLANNED**.
+- **Dôkaz účinnosti:** *(C09)* AC-06 je v produkte — odpoveď potvrdenia, ktoré
+  vytvorí žiadosť, uvádza `decision_deadline`. Stráži to
+  `test_http_confirm_of_a_request_returns_its_decision_deadline`
+  (`test_approval.py`, cez HTTP) a mutácia D11 (odpoveď bez termínu) ho
+  zhodí. Stav: **overené** — opatrenie existuje a je chránené testom.
 - **Očakávané reziduálne:** L=2, I=1 → LOW (2) po AC-06.
-- **Skutočné reziduálne:** **NOT VERIFIED.**
+- **Skutočné reziduálne:** **LOW (2)** — opatrenie je doložené vyššie.
+  Pravdepodobnosť ostáva L=2, kým trvá I-01. Či žiadateľovi termín v odpovedi
+  naozaj pomôže, test nedokazuje; ukázať to môže až validácia (C11/C12,
+  metóda B a scenár C2). *Doplnené 2026-11-29 — záznam ostal po C09
+  neaktualizovaný.*
 - **Prijatie:** rozhodnutie tímu v peer review CR-08.
 - **Monitoring / trigger:** podiel žiadostí, ktoré skončia `EXPIRED` bez
   rozhodnutia; zadanie rozsahu CP2.
@@ -3143,8 +3151,8 @@ Nadbytočné rezervácie, ktoré účastník cestou vytvorí (napr. opustené
   `ok`, `/docs` `200`, `reset` dvakrát po sebe `POČIATOČNÝ STAV OK`. Žiadna
   úloha z kariet sa pri tom nevykonala.
 - [x] **Limity všetkých štyroch metód a účastníka** sú uvedené.
-- [ ] **Plán je uložený pod verziou** — tag `c11-plan-validacie` na merge
-  commite PR #19. Odškrtne sa, keď tag existuje.
+- [x] **Plán je uložený pod verziou** — tag `c11-plan-validacie` na merge
+  commite PR #19 (`bad9a8d`), pridaný 2026-11-29.
 - [x] **Skutočné výsledky sú prázdne (`NOT RUN`).**
 
 **Metóda / metódy, ktoré sa naozaj vykonajú na C12:** určí cvičiaci.
