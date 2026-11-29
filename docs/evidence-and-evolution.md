@@ -2913,7 +2913,7 @@ Kde čo leží:
 | Položka | Náš údaj |
 | ------- | -------- |
 | **Tím / repozitár** | SWI-LAB — Tomáš Krišica, Tomáš Hrubý; [github.com/thspowered/SWI-LAB](https://github.com/thspowered/SWI-LAB) |
-| **Verzia / commit** | Aplikácia 0.4.1, kód [`ea55a6f`](https://github.com/thspowered/SWI-LAB/commit/ea55a6f) — posledný commit, ktorý menil `src/`. Plán je v commite, ktorým sa táto časť dostala do `main` (`git log -- docs/c11-karty-ucastnika.md`). Ak sa kód pred C12 zmení, na C12 sa zapíše nový commit. |
+| **Verzia / commit** | Aplikácia 0.4.1, kód [`ea55a6f`](https://github.com/thspowered/SWI-LAB/commit/ea55a6f) — posledný commit, ktorý menil `src/`. **Plán = tag `c11-plan-validacie`** na merge commite PR #19 (pridá sa pri merge, rovnako ako `c08-controlled-change` a `c09-release`); presný commit ukáže `git rev-parse c11-plan-validacie`. Ak sa kód pred C12 zmení, na C12 sa zapíše nový commit. |
 | **Cieľová rola a skutočný účel** | Systém slúži študentom a doktorandom, ktorí potrebujú obmedzený laboratórny prístroj na konkrétny čas, a vedúcim laboratória, ktorí schvaľujú drahé prístroje (Project Frame). Produkt má dnes **iba HTTP API**, preto sú roly vo validácii: vývojár fakultného portálu, ktorý systém napája a skúša ho za študenta (A); študent, ktorý kým nie je portál, používa API priamo (B, D); zástupca vedúceho laboratória, ktorý posudzuje scenáre (C). **Hlavný cieľ používateľa:** mať prístroj naozaj zabezpečený, teda rezerváciu v stave `CONFIRMED` — nie iba vytvorenú (`DRAFT`) a nie čakajúcu na rozhodnutie (`PENDING_APPROVAL`). |
 | **Podporované rozhranie a bežná dokumentácia** | HTTP API na notebooku tímu, v prehliadači stránka `/docs` (Swagger UI generovaný z kódu), z ktorej sa operácie volajú priamo. Vytlačená časť README *Operácie (baseline v0.4)*. Účastník nedostane špecifikáciu, diagramy, kód, skripty ani túto časť. **Čo produkt nemá** a účastník na to môže naraziť: prihlasovanie (identita je UUID v požiadavke, BR-06), zoznam prístrojov, zoznam ani detail rezervácií (TBD-09) — ID prístrojov a účtu dostane na karte a ID svojej rezervácie má iba z odpovede; oznámenia (TBD-03, I-01). |
 | **Prostredie, testovacie dáta, prístupy a reset** | Notebook tímu, spustenie podľa README: `docker compose up -d --wait db`, `uvicorn swilab.main:app`. Aplikácia počúva iba na `127.0.0.1`, takže účastník pracuje v prehliadači na notebooku tímu. Pred každým účastníkom a pred každou metódou `python scripts/c11_seed.py reset`: zmaže a znova vloží **iba** dáta C11 (tabuľka nižšie) a overí počiatočný stav. Nikdy počas úlohy. Počas sedenia nespúšťať `pytest`, lebo tabuľky tej istej databázy zmaže. Termíny sú v januári 2027 v čase laboratória (Praha, UTC+01:00); termíny jednotlivých metód sa neprekrývajú. |
@@ -3143,8 +3143,8 @@ Nadbytočné rezervácie, ktoré účastník cestou vytvorí (napr. opustené
   `ok`, `/docs` `200`, `reset` dvakrát po sebe `POČIATOČNÝ STAV OK`. Žiadna
   úloha z kariet sa pri tom nevykonala.
 - [x] **Limity všetkých štyroch metód a účastníka** sú uvedené.
-- [x] **Plán je uložený pod verziou** — commit, ktorým sa táto časť dostala
-  do `main`.
+- [ ] **Plán je uložený pod verziou** — tag `c11-plan-validacie` na merge
+  commite PR #19. Odškrtne sa, keď tag existuje.
 - [x] **Skutočné výsledky sú prázdne (`NOT RUN`).**
 
 **Metóda / metódy, ktoré sa naozaj vykonajú na C12:** určí cvičiaci.
