@@ -3105,10 +3105,11 @@ Nadbytočné rezervácie, ktoré účastník cestou vytvorí (napr. opustené
   | ---- | ------------ | -------------- |
   | 1 — zabezpečiť dopoludnie | či zistí, že 10:00–11:00 je obsadené, ako to pochopí a či nájde iný voľný dopoludňajší termín; či si poznačí ID svojej rezervácie | po hlásení „hotovo": práve jedna `CONFIRMED` rezervácia `b0001` na mikroskop vo štvrtok, jedna hodina s koncom najneskôr 12:00, bez prekryvu s 10:00–11:00; `d0002` nezmenená `CONFIRMED` |
   | 2 — presun (lístok D2) | či vie, že dopoludňajšiu rezerváciu treba zrušiť, či na to má jej ID, a či zabezpečí 13:00–14:00 | dopoludňajšia rezervácia (to isté ID) `CANCELLED`, nová `CONFIRMED` 13:00–14:00 |
-  | 3 — kontrola | či si výsledok overí bežným spôsobom (napr. dostupnosťou) | dostupnosť dopoludnia `AVAILABLE` okrem `d0002`, 13:00–14:00 `UNAVAILABLE` s ID účastníka; BR-02 bez prekryvu |
+  | 3 — kontrola (pozorovanie, nie úloha) | či si výsledok z vlastnej iniciatívy overí bežným spôsobom (napr. dostupnosťou) — lístok D2 to nežiada | tím po fáze 2 cez `GET availability`: interval pôvodnej dopoludňajšej rezervácie účastníka `AVAILABLE`; 13:00–14:00 `UNAVAILABLE`, `reason` `CONFIRMED`, `conflicting_reservation_ids` = [ID novej rezervácie účastníka]; BR-02 bez prekryvu |
 
-  Každá fáza sa vyhodnotí podľa kategórií výsledku (úspech, úspech
-  s pomocou, nesprávne presvedčenie, nedokončené).
+  Fázy 1 a 2 sa vyhodnotia podľa kategórií výsledku (úspech, úspech
+  s pomocou, nesprávne presvedčenie, nedokončené). Fáza 3 nie je úloha,
+  takže sa nekategorizuje — zapíše sa iba *overil si: áno (ako) / nie*.
 - **Aký skutočný stav overíme v kľúčových bodoch:** `c11_seed.py stav` po
   fáze 1 a po fáze 2, dostupnosť cez API po fáze 2 (tabuľka vyššie).
 - **Dve otázky na záverečný debrief:** „Kde ste si museli niečo domýšľať?"
@@ -3124,7 +3125,7 @@ Nadbytočné rezervácie, ktoré účastník cestou vytvorí (napr. opustené
 | ---- | ---------------------- | ----- | ----------------------------------------- | ----------------- | ------------------------- |
 | 1 | *nezistené* | *nezistené* | *nezistené* | **NOT RUN** | *až po vykonaní* |
 | 2 | *nezistené* | *nezistené* | *nezistené* | **NOT RUN** | *až po vykonaní* |
-| 3 | *nezistené* | *nezistené* | *nezistené* | **NOT RUN** | *až po vykonaní* |
+| 3 | *nezistené* | *nezistené* | *nezistené* | **NOT RUN** | overil si áno / nie, bez kategórie — *až po vykonaní* |
 | debrief | *nezistené* | — | — | — | — |
 
 ### Pred C12
