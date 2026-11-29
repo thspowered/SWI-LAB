@@ -2952,9 +2952,17 @@ nadviaže vždy tá istá neutrálna otázka: **„Čo teraz študent má?"**
   zhodne so stavom, bez navádzajúcej pomoci,
 - **ÚSPECH S POMOCOU** — ako úspech, ale s navádzajúcou pomocou,
 - **NESPRÁVNE PRESVEDČENIE** — účastník hlási hotovo, ale readback kritérium
-  nespĺňa (napr. `DRAFT`, čas posunutý o hodinu kvôli pásmu, iný prístroj).
-  Toto je pre validáciu najdôležitejšie zistenie,
-- **NEDOKONČENÉ** — účastník sa vzdá alebo uplynie časový limit.
+  nespĺňa (napr. `DRAFT`, čas posunutý o hodinu kvôli pásmu, iný prístroj),
+  **alebo** readback kritérium spĺňa, no účastník výsledok opíše inak, než
+  je (napr. v D zadá `10:00Z`, má teda 11:00–12:00 a tvrdí „mám 10–11";
+  alebo `CONFIRMED` považuje za nezáväzné). Toto je pre validáciu
+  najdôležitejšie zistenie,
+- **NEDOKONČENÉ** — účastník sa vzdá alebo uplynie časový limit. Ak readback
+  kritérium napriek tomu spĺňa, kategória ostáva NEDOKONČENÉ a do
+  interpretácie sa zapíše „stav splnený, účastník o tom nevedel".
+
+Kategórie sa tak navzájom vylučujú a pokrývajú každú kombináciu readbacku,
+hlásenia a opisu účastníka.
 
 Nadbytočné rezervácie, ktoré účastník cestou vytvorí (napr. opustené
 `DRAFT`), neúspechom nie sú; zapíšu sa ako zistenie.
