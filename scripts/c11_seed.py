@@ -23,8 +23,8 @@ Tabulky vytvara aplikacia pri starte (create_all, ADR-02) - aplikacia musi
 aspon raz nabehnut skor nez reset. Pozor: pytest nad tou istou databazou
 (port 5433) tabulky zmaze - pocas sedenia s ucastnikom ho nespustat.
 
-Databaza: DATABASE_URL z prostredia, inak z .env.example. Z bezpecnosti iba
-lokalna databaza (localhost / 127.0.0.1).
+Databaza: rovnaka ako aplikacia - DATABASE_URL z prostredia, inak z .env,
+inak z .env.example. Z bezpecnosti iba lokalna databaza (localhost / 127.0.0.1).
 
 Skript neimportuje balik swilab - rovnako ako c08_baseline_tc.py a c10_provoz.py.
 """
@@ -45,13 +45,20 @@ LAB = ZoneInfo("Europe/Prague")
 
 
 def _database_url() -> str:
+    """Ta ista databaza ako aplikacia: DATABASE_URL z prostredia, potom .env
+    (ten cita aj aplikacia, swilab/config.py), az potom .env.example.
+    Keby skript cital iny subor nez aplikacia, readback by pri odlisnom .env
+    ukazoval stav inej databazy, nez do ktorej pise ucastnik."""
     url = os.environ.get("DATABASE_URL")
-    if not url:
-        for line in (REPO / ".env.example").read_text().splitlines():
+    for name in (".env", ".env.example"):
+        path = REPO / name
+        if url or not path.exists():
+            continue
+        for line in path.read_text().splitlines():
             if line.startswith("DATABASE_URL="):
-                url = line.split("=", 1)[1].strip()
+                url = line.split("=", 1)[1].strip().strip("\"'")
     if not url:
-        sys.exit("DATABASE_URL nie je nastavena ani v .env.example")
+        sys.exit("DATABASE_URL nie je nastavena v prostredi, v .env ani v .env.example")
     url = url.replace("postgresql+psycopg://", "postgresql://")
     if urlsplit(url).hostname not in ("localhost", "127.0.0.1"):
         sys.exit(f"z bezpecnosti iba lokalna databaza, nie {urlsplit(url).hostname}")
