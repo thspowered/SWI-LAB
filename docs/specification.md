@@ -1,4 +1,4 @@
-# Špecifikácia správania — Specification Baseline v0.2
+# Špecifikácia správania — Specification Baseline v0.4
 
 Rezervačný systém laboratórnych prístrojov (SWI-LAB). Tento dokument popisuje
 **celé minimálne správanie** systému: päť operácií, spoločné doménové pravidlá
