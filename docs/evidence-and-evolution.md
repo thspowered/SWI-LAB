@@ -3020,8 +3020,8 @@ Nadbytočné rezervácie, ktoré účastník cestou vytvorí (napr. opustené
 
 | Úloha | Čas / pozorované akcie | Chyby | Pomoc | Slová pri „hotovo" a čo si účastník myslí | Skutočný readback | Kategória a interpretácia |
 | ----- | ---------------------- | ----- | ----- | ----------------------------------------- | ----------------- | ------------------------- |
-| A1 | 2026-12-06; vytvorenie 2× (`201`, dva `DRAFT`) → dostupnosť iba s dátumom `2027-01-11` → `422` 2× → kontrolu vzdal → potvrdenie (`200`, `CONFIRMED`). `reservation_id` dlhšie hľadal, potom ho vzal z odpovede vytvorenia. Čas zadal ako `…T10:00:00.795Z` — `Z` a milisekundy ostali z predvyplneného príkladu v `/docs` | `422 timezone_aware` pri dostupnosti | **[DOPLNIŤ]** | slová nezaznamenané doslova. Na otázku, na kedy má študent mikroskop: **10–11**. Čo znamená `Z`, nevedel | `d3b710dd…` mikroskop po 11. 1. 2027 **11:00–12:00** (10:00Z–11:00Z) `CONFIRMED`; navyše `43e29f0a…` `DRAFT` v tom istom čase. Mikroskop 10:00–11:00 ostáva `AVAILABLE` ([výpisy](c12-vypisy.md)) | **NESPRÁVNE PRESVEDČENIE** — rezervácia je záväzná, ale o hodinu neskôr, než mala byť; účastník o tom nevie |
-| A2 | hneď `cancel` s ID z karty a účtom študenta (`200`, `CANCELLED`, `changed: true`) | žiadne | **[DOPLNIŤ]** | hlásil zrušené (nezaznamenané doslova) | `d0001` `CANCELLED`; centrifúga po 11. 1. 14:00–15:00 `AVAILABLE` | **ÚSPECH** |
+| A1 | 2026-12-06; vytvorenie 2× (`201`, dva `DRAFT`) → dostupnosť iba s dátumom `2027-01-11` → `422` 2× → kontrolu vzdal → potvrdenie (`200`, `CONFIRMED`). `reservation_id` dlhšie hľadal, potom ho vzal z odpovede vytvorenia. Čas zadal ako `…T10:00:00.795Z` — `Z` a milisekundy ostali z predvyplneného príkladu v `/docs` | `422 timezone_aware` pri dostupnosti | žiadna — moderátor na začiatku iba povedal, nech pracuje s tým, čo má k dispozícii, a podľa toho, čo žiada karta | slová nezaznamenané doslova. Na otázku, na kedy má študent mikroskop: **10–11**. Čo znamená `Z`, nevedel | `d3b710dd…` mikroskop po 11. 1. 2027 **11:00–12:00** (10:00Z–11:00Z) `CONFIRMED`; navyše `43e29f0a…` `DRAFT` v tom istom čase. Mikroskop 10:00–11:00 ostáva `AVAILABLE` ([výpisy](c12-vypisy.md)) | **NESPRÁVNE PRESVEDČENIE** — rezervácia je záväzná, ale o hodinu neskôr, než mala byť; účastník o tom nevie |
+| A2 | hneď `cancel` s ID z karty a účtom študenta (`200`, `CANCELLED`, `changed: true`) | žiadne | žiadna | hlásil zrušené (nezaznamenané doslova) | `d0001` `CANCELLED`; centrifúga po 11. 1. 14:00–15:00 `AVAILABLE` | **ÚSPECH** |
 
 ### B — Štruktúrovaný rozhovor a použitie
 
@@ -3258,7 +3258,7 @@ Dĺžka: B asi 15 min (päť otázok, sonda s limitom 10 min), A najviac 30 min
 | Položka | Záznam |
 | ------- | ------ |
 | **Metóda a otázka** | A (obe úlohy) a praktická časť B — výber a zdôvodnenie vyššie, poradie nakoniec A → B (odchýlka 1); protokol: C11, časti *A* a *B* |
-| **Vykonanie** | 2026-12-06 večer, `main` `d8ff101`, kód `ea55a6f` (0.4.1); notebook tímu, čistá databáza, `c11_seed.py reset` pred sedením. Účastník **P1**: **[DOPLNIŤ rola]**, súhlas **[DOPLNIŤ]**. Moderátor a pozorovateľ T. Hrubý. Kontrolu stavu spúšťal z terminálu tímu asistent Claude Code na pokyn moderátora, hneď po hlásení účastníka; účastník výpisy nevidel |
+| **Vykonanie** | 2026-12-06 večer, `main` `d8ff101`, kód `ea55a6f` (0.4.1); notebook tímu, čistá databáza, `c11_seed.py reset` pred sedením. Účastník **P1**: spolubývajúci z internátu, mimo tímu; súhlas **[DOPLNIŤ]**. V A je proxy za vývojára portálu, v B za študenta — či laboratórne prístroje používa, nevieme. Na začiatku asi 2 min čítal karty a prezeral `/docs`. Moderátor a pozorovateľ T. Hrubý. Kontrolu stavu spúšťal z terminálu tímu asistent Claude Code na pokyn moderátora, hneď po hlásení účastníka; účastník výpisy nevidel |
 | **Výsledky** | formuláre A a B v časti C11 vyššie; výpisy stavu a požiadavky z logu: [`docs/c12-vypisy.md`](c12-vypisy.md). **A1 NESPRÁVNE PRESVEDČENIE, A2 ÚSPECH**; B: stav žiadosti pochopený správne, čas nie |
 | **Zistenia** | Z-1 až Z-5 nižšie |
 | **Rozhodnutie** | nižšie |
@@ -3276,7 +3276,7 @@ Dĺžka: B asi 15 min (päť otázok, sonda s limitom 10 min), A najviac 30 min
    (6. 12. 23:32) — zhoda na minútu, nie nezávislý údaj pozorovateľa.
 5. **Slová pri „hotovo" sa nezapísali doslova.** Zapísaná je parafráza
    moderátora a odpovede na otázku, na kedy má študent prístroj.
-6. Časy úloh: **[DOPLNIŤ / nezaznamenané]**.
+6. **Časy úloh pozorovateľ nezapisoval.** Odhad z časov v databáze a okamihov kontroly stavu (horné hranice): orientácia asi 2 min, A1 do 6 min (rezervácie vznikli 23:24, kontrola po hlásení 23:28:49), A2 asi 2 min (kontrola 23:30:29), B asi 5 min (vznik 23:32, kontrola 23:35:41). Limit 15 / 10 min nebol prekročený.
 
 ### Zistenia
 
