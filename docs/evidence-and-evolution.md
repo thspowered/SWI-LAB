@@ -1261,11 +1261,21 @@ plán skóre neznižuje.
 - **Stratégia:** MITIGATE — pomenovať planning gap a odstrániť ho.
 - **Opatrenie / owner / termín:** zapísať work packages pre CP2 s vlastníkmi
   a termínmi. Owner: Tomáš Hrubý, do 2026-11-09.
-- **Dôkaz účinnosti:** existujúci plán v repozitári. Stav: **neoverené**.
+- **Dôkaz účinnosti:** existujúci plán v repozitári. Stav: **opatrenie
+  nevykonané** — plán s work packages do 2026-11-09 nevznikol. Neskorší návrh
+  (2026-11-29, s novými funkciami pre CP2) sa do repozitára nezapísal: po
+  zadaní záverečného odovzdania sa jeho rozsah ukázal ako zbytočný.
 - **Očakávané reziduálne:** L=1, I=2 → LOW (2).
-- **Skutočné reziduálne:** **NOT VERIFIED.**
+- **Skutočné reziduálne:** **NOT VERIFIED** — opatrenie neprebehlo, skóre sa
+  neznižuje.
 - **Prijatie:** rozhodnutie tímu.
 - **Monitoring / trigger:** zadanie CP2; akákoľvek zmena rozsahu.
+- **Spúšťač nastal 2026-12-06:** zadanie záverečného odovzdania — CP1 aj CP2
+  sa hodnotia z jedného ZIPu, samostatný checkpoint CP2 nie je a nové funkcie
+  sa nevyžadujú. Zvyšná práca je vymenovaná a kód nemení: vykonať C12 (časť
+  *C12* na konci dokumentu), vyplniť `SUBMISSION.md`, označiť odovzdanú
+  verziu a zostaviť ZIP. Riziko sa zmenšilo zúžením rozsahu, nie opatrením;
+  uzavrie sa odovzdaním.
 
 ### R-06 — technické: schválenie čakajúce na zámok prejde po lehote *(C08, CR-08)*
 
@@ -3174,3 +3184,82 @@ Nadbytočné rezervácie, ktoré účastník cestou vytvorí (napr. opustené
 karty (po jednej) a časť README *Operácie*, prázdne formuláre z tejto časti.
 Pred príchodom účastníka: `docker compose up -d --wait db`, `uvicorn
 swilab.main:app`, `python scripts/c11_seed.py reset`.
+
+---
+
+## C12 — Vykonaná validácia (výber a zmeny protokolu zapísané pred vykonaním; výsledky `NOT RUN`)
+
+Vykonáva sa plán C11 pod tagom `c11-plan-validacie` (`bad9a8d`). Táto časť
+obsahuje výber metódy, zmeny protokolu, ktoré zadanie C12 žiada zapísať
+**pred** vykonaním, a záznam výsledku v tvare zo zadania C12. Priebeh
+a výroky sa zapisujú do formulárov metód B a A v časti C11 vyššie; tu je
+súhrn s odkazmi.
+
+### Výber metódy a otázka
+
+**Vykonajú sa metódy B → A s tým istým účastníkom** — poradie podľa C11
+(*Ak sa s tým istým účastníkom vykoná viac metód*).
+
+- **A — pozorované úlohy** odpovedá na hlavnú otázku produktu: dosiahne nový
+  používateľ stav `CONFIRMED` a vie povedať, že rezervácia je záväzná? Úloha
+  A1 je **Confirm Reservation** — funkcia, ktorú deklarujeme ako dokončenú
+  (`SUBMISSION.md`, časť 3). A2 je zrušenie vlastnej rezervácie.
+- **B — rozhovor a sonda** ide pred A, lebo meria, ako účastník chápe
+  žiadosť, o ktorej ešte rozhoduje vedúci (`PENDING_APPROVAL` s termínom
+  rozhodnutia). Odpovedá na otvorené tvrdenie z R-07: či žiadateľovi termín
+  v odpovedi naozaj pomôže, test nedokazuje, ukázať to môže až validácia. Po
+  A by účastník už vedel, že vytvorenie je iba `DRAFT`.
+- **C sa nevykoná:** účastník v nej posudzuje za vedúceho laboratória, čo
+  študent iného tímu nie je, a scenár C2 vykonáva tím, nie účastník.
+- **D sa nevykoná:** prechádza tou istou cestou ako A (vytvorenie,
+  potvrdenie, zrušenie) a predĺžila by sedenie o 20–25 min.
+
+Dĺžka: B asi 15 min (päť otázok, sonda s limitom 10 min), A najviac 30 min
+(dve úlohy po 15 min). Pred B aj pred A `python scripts/c11_seed.py reset`.
+
+### Zmeny protokolu C11 (zapísané pred vykonaním)
+
+1. **Metódu vybral tím, nie cvičiaci.** C11 nechávalo výber na cvičiaceho,
+   zadanie C12 ho dáva tímu — výber a zdôvodnenie sú vyššie.
+2. **Účastník** je človek mimo tímu, ktorý SWI-LAB dosiaľ nevidel (zadanie
+   C12). Súhlas s účasťou ústne pred začiatkom. V zázname iba označenie
+   **P1** a rola, žiadne meno ani kontakt. Ak je to študent iného tímu
+   predmetu SWI, platí limit z C11 (*Kto môže byť proxy účastníkom*).
+3. **Sedenie najneskôr 10. 1. 2027 9:00** (čas laboratória). Seed dáta majú
+   termíny v januári 2027: potvrdenie po začiatku rezervácie je zamietnuté
+   (`ALREADY_STARTED`), a ak sa žiadosť v B podá menej než 48 h pred jej
+   začiatkom (ut 12. 1. 9:00), termín rozhodnutia je začiatok rezervácie,
+   nie podanie + 48 h (BR-08) — kritérium B by neplatilo. Neskoršie sedenie
+   znamená posunúť termíny v `scripts/c11_seed.py` a zapísať to sem ako ďalšiu
+   zmenu.
+4. Iné zmeny nie sú: karty, kritériá, kategórie výsledku, pravidlá pomoci
+   a readback platia, ako sú v C11.
+
+### Testovaná verzia a príprava
+
+- Kód aplikácie **`ea55a6f`** (verzia 0.4.1), od C10 nezmenený —
+  `git diff ea55a6f -- src pyproject.toml` je na `main` prázdny. Commit
+  `main`, na ktorom sedenie prebehne, sa zapíše do záznamu nižšie.
+- **Overené 2026-12-06** na `ed66fec` (macOS arm64, Python 3.12.11, čistý
+  venv z `requirements-dev.lock`, PostgreSQL 16 z `docker-compose.yml`):
+  `scripts/ci_check.sh` všetkých 6 krokov — `322 passed` pri UTC aj pri
+  `PGTZ=Europe/Prague`, 51 mutácií / 0 prežilo, `TC-C08-01..03` PASS, wheel
+  `swilab-0.4.1-py3-none-any.whl` SHA256 `71239070…f345b`, bajtovo rovnaký
+  ako v C10. `c11_seed.py reset` → `POČIATOČNÝ STAV OK`; `stav` vypíše
+  `d0001` a `d0002` podľa plánu, BR-02 bez prekryvu. Žiadna úloha z kariet
+  sa pri tom nevykonala.
+- Na sedenie: karty B a A z `docs/c11-karty-ucastnika.md` (vytlačené, po
+  jednej), časť README *Operácie (baseline v0.4)*, prázdne formuláre B a A,
+  postup spustenia z C11 (*Na C12 priniesť*). Čas podania žiadosti v B
+  zapisuje pozorovateľ z hodín notebooku tímu.
+
+### Záznam výsledku (tvar zo zadania C12)
+
+| Položka | Záznam |
+| ------- | ------ |
+| **Metóda a otázka** | B → A — výber a zdôvodnenie vyššie; protokol: C11, časti *B* a *A* |
+| **Vykonanie** | dátum: **NOT RUN** · commit: *zapíše sa* · účastník **P1**, rola: *zapíše sa* (proxy áno / nie) · podmienky: notebook tímu, `/docs`, vytlačené karty |
+| **Výsledky** | formuláre B a A v časti C11 — **NOT RUN** |
+| **Zistenia** | *až po vykonaní* — čo fungovalo, čo nie a ktoré tvrdenie to podporuje alebo spochybňuje (deklarovaná funkcia Confirm, R-07, I-01) |
+| **Rozhodnutie** | *až po vykonaní* — čo ponechať, zmeniť alebo ďalej overiť a prečo |
+| **Obmedzenia** | známe vopred: jeden účastník, umelá situácia — závery sa nezovšeobecňujú; v A je účastník iba proxy za vývojára portálu; `/docs` je nástroj vývojára, nie rozhranie pre študenta; A nie je prvé stretnutie so systémom, účastník už v sonde B použil `/docs`. Ďalšie podľa priebehu. |
