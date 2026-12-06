@@ -465,6 +465,20 @@ Počas sedenia nespúšťaj `pytest` — tabuľky tej istej databázy zmaže.
 - [x] výsledky `NOT RUN`, žiadny PASS pred C12
 - [x] plán pod tagom `c11-plan-validacie` — merge commit PR #19 (`bad9a8d`)
 
+## C12 — Vykonaná validácia
+
+Plán C11 sa vykoná metódami **B → A** s jedným účastníkom mimo tímu. Výber
+so zdôvodnením, zmeny protokolu zapísané pred vykonaním a záznam výsledku:
+[evidence, časť C12](docs/evidence-and-evolution.md#c12--vykonaná-validácia-výber-a-zmeny-protokolu-zapísané-pred-vykonaním-výsledky-not-run).
+Výsledky sú zatiaľ `NOT RUN`. Príprava je rovnaká ako v C11 (*Príprava pred
+každým účastníkom a metódou* vyššie).
+
+## Záverečné odovzdanie
+
+Rozcestník k artefaktom C01–C12, stav produktu, deklarovaná dokončená
+funkcia (Confirm Reservation) a záverečné zhodnotenie:
+[SUBMISSION.md](SUBMISSION.md).
+
 ## Dokumentácia
 
 - [docs/specification.md](docs/specification.md) — špecifikácia správania, baseline v0.4
@@ -473,4 +487,4 @@ Počas sedenia nespúšťaj `pytest` — tabuľky tej istej databázy zmaže.
 - [docs/intent-and-change.md](docs/intent-and-change.md) — Project Frame, future pressure, C08 Change Request `CR-08`
 - [docs/architecture-and-decisions.md](docs/architecture-and-decisions.md) — stack, vrstvy, rozhodnutia, architektúra C03 (ADR-01), detailed design C05
 - [docs/c06-posudok-hospoda-devs.md](docs/c06-posudok-hospoda-devs.md) — C06: náš posudok projektu tímu Hospoda Devs (2026-10-26, nálezy F1–F3)
-- [docs/evidence-and-evolution.md](docs/evidence-and-evolution.md) — C01 spike, evidence C02, C03, C05, C07 (nálezy, register rizík), C08 (baseline, test cases), C09 (CI, release), C10 (prevádzka a logy), I-02 (meranie ADR-01) a C11 (plán validácie)
+- [docs/evidence-and-evolution.md](docs/evidence-and-evolution.md) — C01 spike, evidence C02, C03, C05, C07 (nálezy, register rizík), C08 (baseline, test cases), C09 (CI, release), C10 (prevádzka a logy), I-02 (meranie ADR-01), C11 (plán validácie) a C12 (vykonaná validácia)
