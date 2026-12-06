@@ -1,8 +1,8 @@
 # Final project submission / Záverečné odovzdanie — SWI-LAB
 
 Rozcestník k existujúcim artefaktom projektu, nie nová správa. Cesty sú
-relatívne ku koreňu repozitára. Čo ešte nie je hotové alebo overené, je
-označené **[DOPLNIŤ]**, **NOT RUN** alebo uvedené ako medzera.
+relatívne ku koreňu repozitára. Čo nie je hotové alebo overené, je uvedené
+ako medzera.
 
 ## 1. Identifikácia
 
@@ -16,7 +16,8 @@ označené **[DOPLNIŤ]**, **NOT RUN** alebo uvedené ako medzera.
   (KRI0343)
 - **Repozitár:** https://github.com/thspowered/SWI-LAB (verejný — PR,
   review, issues a behy CI sú dostupné tam)
-- **Odovzdaná verzia:** tag **[DOPLNIŤ pri odovzdaní]** na `main`; ZIP je
+- **Odovzdaná verzia:** tag **`final-submission`** na merge commite PR so
+  záverečným odovzdaním (`main`); ZIP je
   obsah tohto tagu (`git archive`), bez histórie `.git`. Kód aplikácie
   **`ea55a6f`**, verzia **0.4.1**, od C10 nezmenený; wheel
   `swilab-0.4.1-py3-none-any.whl`, SHA256

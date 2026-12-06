@@ -434,7 +434,7 @@ a `/docs`): A — pozorované úlohy, B — rozhovor so sondou, C — scenárov�
 akceptačné posúdenie, D — krátky pilot. Ktorá metóda sa vykoná na C12, určí
 cvičiaci; **výsledky sú do C12 prázdne (`NOT RUN`)**.
 
-- interný protokol tímu: [evidence, časť C11](docs/evidence-and-evolution.md#c11--plán-validácie-ad-príprava-výsledky-not-run)
+- interný protokol tímu: [evidence, časť C11](docs/evidence-and-evolution.md#c11--plán-validácie-ad)
 - karty pre účastníka (tlačia sa po jednej): [docs/c11-karty-ucastnika.md](docs/c11-karty-ucastnika.md)
 
 Príprava pred každým účastníkom a metódou:

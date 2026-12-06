@@ -2910,7 +2910,11 @@ potom trvá 0,03 ms pri oboch objemoch a p95 ostáva okolo 155 ms.
 5. **Druhý stroj — K-1 až K-3 PASS**, hranice nižšie (140 a 850 000).
    ADR-01 sa neotvára.
 
-## C11 — Plán validácie A–D (príprava; výsledky `NOT RUN`)
+## C11 — Plán validácie A–D
+
+*Od C12 sú formuláre metód A a B nižšie vyplnené výsledkami sedenia
+(časť C12). Plán bez výsledkov, tak ako bol pred C12, je pod tagom
+`c11-plan-validacie`.*
 
 Štyri pripravené spôsoby validácie SWI-LAB nad tým, čo produkt **naozaj
 má**: päť operácií cez HTTP API a interaktívnu dokumentáciu `/docs`. Nová
@@ -3282,6 +3286,9 @@ Dĺžka: B asi 15 min (päť otázok, sonda s limitom 10 min), A najviac 30 min
 5. **Slová pri „hotovo" sa nezapísali doslova.** Zapísaná je parafráza
    moderátora a odpovede na otázku, na kedy má študent prístroj.
 6. **Časy úloh pozorovateľ nezapisoval.** Odhad z časov v databáze a okamihov kontroly stavu (horné hranice): orientácia asi 2 min, A1 do 6 min (rezervácie vznikli 23:24, kontrola po hlásení 23:28:49), A2 asi 2 min (kontrola 23:30:29), B asi 5 min (vznik 23:32, kontrola 23:35:41). Limit 15 / 10 min nebol prekročený.
+7. **Karty a README *Operácie* dostal ako súbory na obrazovke** notebooku
+   tímu (každú kartu samostatne), nie vytlačené. Obsah je rovnaký ako
+   v `docs/c11-karty-ucastnika.md` a v README.
 
 ### Zistenia
 
