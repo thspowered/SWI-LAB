@@ -16,8 +16,8 @@ ako medzera.
   (KRI0343)
 - **Repozitár:** https://github.com/thspowered/SWI-LAB (verejný — PR,
   review, issues a behy CI sú dostupné tam)
-- **Odovzdaná verzia:** tag **`final-submission`** na merge commite PR so
-  záverečným odovzdaním (`main`); ZIP je
+- **Odovzdaná verzia:** tag **`final-submission`** na merge commite
+  [PR #21](https://github.com/thspowered/SWI-LAB/pull/21) (`main`); ZIP je
   obsah tohto tagu (`git archive`), bez histórie `.git`. Kód aplikácie
   **`ea55a6f`**, verzia **0.4.1**, od C10 nezmenený; wheel
   `swilab-0.4.1-py3-none-any.whl`, SHA256
