@@ -1045,6 +1045,8 @@ nesúvisí. Tag `c05-detailed-design` je nastavený na merge commit `c7df7a0`
 (`12e24b3`) opisovala stav pred opravami; F-01 a F-02 sú odvtedy uzavreté
 v `8b1083b` a `fe6c298`.
 **Zdroj:** nezávislé review cudzieho tímu podľa L06, 2026-10-26.
+**Opačný smer C06:** náš posudok projektu tímu Hospoda Devs je v
+[`docs/c06-posudok-hospoda-devs.md`](c06-posudok-hospoda-devs.md).
 
 Nálezy sme reprodukovali na hodnotenej baseline, nie na opise v review.
 Prostredie: PostgreSQL 16 z `docker-compose.yml`, Python 3.12.

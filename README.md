@@ -472,4 +472,5 @@ Počas sedenia nespúšťaj `pytest` — tabuľky tej istej databázy zmaže.
 - [docs/change-impact-c02.md](docs/change-impact-c02.md) — analýza dopadu zmeny (schvaľovanie)
 - [docs/intent-and-change.md](docs/intent-and-change.md) — Project Frame, future pressure, C08 Change Request `CR-08`
 - [docs/architecture-and-decisions.md](docs/architecture-and-decisions.md) — stack, vrstvy, rozhodnutia, architektúra C03 (ADR-01), detailed design C05
+- [docs/c06-posudok-hospoda-devs.md](docs/c06-posudok-hospoda-devs.md) — C06: náš posudok projektu tímu Hospoda Devs (2026-10-26, nálezy F1–F3)
 - [docs/evidence-and-evolution.md](docs/evidence-and-evolution.md) — C01 spike, evidence C02, C03, C05, C07 (nálezy, register rizík), C08 (baseline, test cases), C09 (CI, release), C10 (prevádzka a logy), I-02 (meranie ADR-01) a C11 (plán validácie)
