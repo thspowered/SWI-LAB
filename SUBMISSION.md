@@ -11,9 +11,9 @@ označené **[DOPLNIŤ]**, **NOT RUN** alebo uvedené ako medzera.
   prístroj a na aký čas, bez prekryvu potvrdených rezervácií a iba pre
   certifikovaného používateľa. [README.md](README.md) *Doména*,
   [docs/intent-and-change.md](docs/intent-and-change.md) *Project Frame*.
-- **Tím / cvičná skupina:** SWI-LAB / **[DOPLNIŤ skupinu]**
-- **Členovia (meno, osobné číslo):** Tomáš Hrubý (**[DOPLNIŤ]**), Tomáš
-  Krišica (**[DOPLNIŤ]**)
+- **Tím / cvičná skupina:** SWI-LAB / pondelok 14:15–15:45
+- **Členovia (meno, osobné číslo):** Tomáš Hrubý (HRU0273), Tomáš Krišica
+  (KRI0343)
 - **Repozitár:** https://github.com/thspowered/SWI-LAB (verejný — PR,
   review, issues a behy CI sú dostupné tam)
 - **Odovzdaná verzia:** tag **[DOPLNIŤ pri odovzdaní]** na `main`; ZIP je

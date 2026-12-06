@@ -3067,7 +3067,7 @@ Nadbytočné rezervácie, ktoré účastník cestou vytvorí (napr. opustené
 
 | Otázka / časť | Doslovný výrok | Očakávanie, ktoré z neho vyplýva |
 | ------------- | -------------- | -------------------------------- |
-| 1 – 5 | **nepoložené** — moderátor dal rovno kartu B (odchýlka 3 v časti C12) | — |
+| 1 – 5 | **nepoložené** — účastník laboratórne prístroje nepoužíva, otázky na jeho dnešnú prax sa naňho nevzťahujú; moderátor dal rovno kartu B (odchýlka 3 v časti C12) | — |
 | sonda — priebeh a slová pri „hotovo" | vytvorenie (`201`) → potvrdenie (`200`, `PENDING_APPROVAL` s termínom rozhodnutia); ID už poznal z A a nezaváhal. Videl, že nejde o potvrdenú rezerváciu, skúsil `approve` so svojím ID → `403` (iba vedúci), nechal to tak: čaká na vedúceho a jeho schválenie (parafráza moderátora). Čas zadal opäť so `Z`. Bez vyzvania povedal (parafráza): bolo by fajn mať niekde napísané, ktoré prístroje potrebujú schválenie niekým iným a ktoré nie, a dostať e-mail, keď sa žiadosť schváli | — |
 | sonda — skutočný readback | `a037a373…` spektrometer ut 12. 1. 2027 **10:00–11:00** (09:00Z–10:00Z), `PENDING_APPROVAL`, termín rozhodnutia 8. 12. 2026 23:32 = vznik 6. 12. 23:32 + 48 h (čas potvrdenia pozorovateľ nezapísal). Spektrometer 9:00–10:00 `AVAILABLE` ([výpisy](c12-vypisy.md)) | — |
 | porovnanie očakávania a stavu | Bez rozhovoru sa nedá porovnať očakávanie z otázok 2 a 3; porovnané je iba to, čo povedal po sonde. Stav rozhodovania pochopil správne: žiadosť čaká na vedúceho, termín rozhodnutia videl a sám si ju schváliť nesmie. Čas nie: myslel si **9–10**, má 10–11 | — |
@@ -3258,11 +3258,11 @@ Dĺžka: B asi 15 min (päť otázok, sonda s limitom 10 min), A najviac 30 min
 | Položka | Záznam |
 | ------- | ------ |
 | **Metóda a otázka** | **A** (obe úlohy) — vykonaná celá; z **B iba praktická sonda bez rozhovoru** (odchýlky 1 a 3), výsledok sondy je doplnok k A, nie samostatná metóda. Výber a zdôvodnenie vyššie; protokol: C11, časti *A* a *B* |
-| **Vykonanie** | 2026-12-06 večer, `main` `d8ff101`, kód `ea55a6f` (0.4.1); notebook tímu, čistá databáza, `c11_seed.py reset` pred sedením. Účastník **P1**: spolubývajúci z internátu, mimo tímu, SWI-LAB predtým nevidel; s účasťou a zapisovaním ústne súhlasil. V A je proxy za vývojára portálu, v B za študenta — či laboratórne prístroje používa, nevieme. Na začiatku asi 2 min čítal karty a prezeral `/docs`. Moderátor a pozorovateľ T. Hrubý. Kontrolu stavu spúšťal z terminálu tímu asistent Claude Code na pokyn moderátora, hneď po hlásení účastníka; účastník výpisy nevidel |
+| **Vykonanie** | 2026-12-06 večer, `main` `d8ff101`, kód `ea55a6f` (0.4.1); notebook tímu, čistá databáza, `c11_seed.py reset` pred sedením. Účastník **P1**: spolubývajúci z internátu, študent Fakulty strojnej, mimo tímu, SWI-LAB predtým nevidel; s účasťou a zapisovaním ústne súhlasil. Laboratórne prístroje nepoužíva — v A je proxy za vývojára portálu a v B proxy za študenta, ktorý prístroje rezervuje. Na začiatku asi 2 min čítal karty a prezeral `/docs`. Moderátor a pozorovateľ T. Hrubý. Kontrolu stavu spúšťal z terminálu tímu asistent Claude Code na pokyn moderátora, hneď po hlásení účastníka; účastník výpisy nevidel |
 | **Výsledky** | formuláre A a B v časti C11 vyššie; výpisy stavu a požiadavky z logu: [`docs/c12-vypisy.md`](c12-vypisy.md). **A1 NESPRÁVNE PRESVEDČENIE, A2 ÚSPECH**; B: stav žiadosti pochopený správne, čas nie |
 | **Zistenia** | Z-1 až Z-5 nižšie |
 | **Rozhodnutie** | nižšie |
-| **Obmedzenia** | jeden účastník, jedno sedenie — závery sa nezovšeobecňujú. V A je účastník iba proxy za vývojára portálu. `/docs` je nástroj vývojára, nie rozhranie pre študenta. B nebola prvé stretnutie so systémom (odchýlka 1) a chýba v nej rozhovor (odchýlka 3), takže o tom, ako nováčik chápe stavy a čo od systému čaká, hovorí málo. Slová pri „hotovo" sú parafráza, nie doslovný záznam (odchýlka 5) |
+| **Obmedzenia** | jeden účastník, jedno sedenie — závery sa nezovšeobecňujú. Účastník nepatrí do cieľovej skupiny: laboratórne prístroje nepoužíva, v A je proxy za vývojára portálu a v B za študenta. `/docs` je nástroj vývojára, nie rozhranie pre študenta. B nebola prvé stretnutie so systémom (odchýlka 1) a chýba v nej rozhovor (odchýlka 3), takže o tom, ako nováčik chápe stavy a čo od systému čaká, hovorí málo. Slová pri „hotovo" sú parafráza, nie doslovný záznam (odchýlka 5) |
 
 ### Odchýlky od protokolu (zapísané po vykonaní)
 
@@ -3270,11 +3270,12 @@ Dĺžka: B asi 15 min (päť otázok, sonda s limitom 10 min), A najviac 30 min
    potvrdenie a `reservation_id`.
 2. **Pred B sa dáta neresetovali.** B pracovala so spektrometrom, ktorý A
    nepoužíva — výpis po B tým nie je ovplyvnený.
-3. **Rozhovor B (päť otázok) sa nevykonal** — moderátor dal účastníkovi rovno
-   kartu B. Metóda B preto nie je vykonaná celá, iba jej praktická sonda;
-   porovnanie očakávaní z otázok 2 a 3 so stavom chýba. Dodatočne sa otázky
-   nepoložili, lebo po práci so systémom by odpovede neboli nezávislé.
-   C12 spĺňa metóda A.
+3. **Rozhovor B (päť otázok) sa nevykonal.** Otázky sa pýtajú, ako si
+   účastník dnes zabezpečuje laboratórny prístroj a čo pritom potrebuje;
+   účastník s takými prístrojmi nepracuje a rezervácie nepozná, preto ich
+   moderátor vynechal a dal rovno kartu B. Metóda B tak nie je vykonaná
+   celá, iba jej praktická sonda, a porovnanie očakávaní z otázok 2 a 3 so
+   stavom chýba. C12 spĺňa metóda A.
 4. **Čas potvrdenia v B pozorovateľ nezapísal.** Termín rozhodnutia
    (8. 12. 23:32) sa preto porovnal s časom vzniku rezervácie v databáze
    (6. 12. 23:32) — zhoda na minútu, nie nezávislý údaj pozorovateľa.
