@@ -467,11 +467,13 @@ Počas sedenia nespúšťaj `pytest` — tabuľky tej istej databázy zmaže.
 
 ## C12 — Vykonaná validácia
 
-Plán C11 sa vykoná metódami **B → A** s jedným účastníkom mimo tímu. Výber
-so zdôvodnením, zmeny protokolu zapísané pred vykonaním a záznam výsledku:
-[evidence, časť C12](docs/evidence-and-evolution.md#c12--vykonaná-validácia-výber-a-zmeny-protokolu-zapísané-pred-vykonaním-výsledky-not-run).
-Výsledky sú zatiaľ `NOT RUN`. Príprava je rovnaká ako v C11 (*Príprava pred
-každým účastníkom a metódou* vyššie).
+Plán C11 vykonaný 2026-12-06 s jedným účastníkom mimo tímu na kóde
+`ea55a6f` (0.4.1): úlohy A1 a A2 a praktická časť B. **A1 nesprávne
+presvedčenie** — rezervácia potvrdená, ale o hodinu neskôr, lebo čas bol
+zadaný so `Z` (UTC); **A2 úspech**; v B pochopil čakanie na vedúceho, čas
+opäť o hodinu inak. Záznam, odchýlky, zistenia a rozhodnutie:
+[evidence, časť C12](docs/evidence-and-evolution.md#c12--vykonaná-validácia);
+výpisy stavu a požiadavky: [docs/c12-vypisy.md](docs/c12-vypisy.md).
 
 ## Záverečné odovzdanie
 

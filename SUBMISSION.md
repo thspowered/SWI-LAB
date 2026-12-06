@@ -83,14 +83,17 @@ posledný beh na `c7514b9` `success`.
 | Implementácia a perzistentný stav | `src/swilab/api/reservations.py::confirm_reservation` (`POST /reservations/{id}/confirm`) → `src/swilab/services/reservations.py::confirm_reservation` → `_lock_reservation`, `_require_authorized`, `domain/transitions.py::confirm_decision`, `_require_allocatable`, `_lock_instrument`, `_overlapping_blocking`, `enter_blocking_state`; `domain/rules.py::decision_deadline`; `src/swilab/models.py` (tabuľka `reservations`, stĺpec `decision_deadline`, obmedzenie `ck_reservations_request_has_deadline`) |
 | Verifikačné prípady (pozitívne aj negatívne / hraničné) | `tests/test_operations.py`: `test_confirm_allocates_instrument`, `test_confirm_rejects_overlap_and_keeps_draft`, `test_confirm_allows_adjacent_interval`, `test_confirm_rejects_wrong_category_certification`, `test_confirm_is_not_idempotent`, `test_confirm_by_foreign_student_is_forbidden`, `test_supervisor_confirms_foreign_reservation`, `test_confirm_after_start_is_rejected`, `test_confirm_rejects_inactive_instrument`; `tests/test_api.py`: `test_http_confirm_reservation`, `test_http_confirm_without_certification_is_rejected`; `tests/test_approval.py`: `test_confirm_on_guarded_instrument_creates_request`, `test_confirm_rejects_overlap_with_live_request`, `test_confirm_ignores_expired_request`, `test_http_confirm_of_a_request_returns_its_decision_deadline`; `tests/test_concurrency_req05.py::test_concurrent_conflicting_confirmations`; `tests/test_transitions.py::test_confirm_decision_table_for_draft`, `test_confirm_decision_judges_state_before_time`; `tests/test_lifecycle_contracts.py::test_confirm_enters_exactly_the_state_the_policy_chose`; `TC-C08-02` (`scripts/c08_baseline_tc.py`, HTTP + stav čítaný novým spojením z databázy); C10 situácie úspešné potvrdenie a zamietnutá kolízia (`scripts/c10_provoz.py`) |
 | Vykonané výsledky / oracle / testovaná verzia | 2026-12-06 na `ed66fec` (kód `ea55a6f`): `scripts/ci_check.sh` — `322 passed` (UTC aj `Europe/Prague`), 51 mutácií / 0 prežilo (pre potvrdenie najmä M6, M11, R1), `TC-C08-01..03` PASS; [evidence](docs/evidence-and-evolution.md) *C05 → Unit/component tests executed*, *C08 → TC-C08-01..03*, *C09* (tabuľka expected / actual AC-01–AC-10) |
-| Súvisiace nálezy, zmeny, prevádzková a validačná evidencia | nálezy z C06 **F-01** (pásmo databázy, oprava `8b1083b`) a **F-02** (hranica, `fe6c298`) — evidence *C07*; **CR-08** (C08 rozhodnutie, C09 implementácia, termín rozhodnutia v odpovedi potvrdenia); odpovede cez Reservation Store — [PR #16](https://github.com/thspowered/SWI-LAB/pull/16); prevádzka **C10** — situácie úspešné potvrdenie, zamietnutá kolízia, výpadok databázy (F-04 opravené, I-04 otvorené); **I-02** — 50 súbežných potvrdení, p95 276 ms, hranica 1 s; prezentácia `docs/SWI-LAB_confirm_krok_za_krokom.pptx` ([PR #10](https://github.com/thspowered/SWI-LAB/pull/10)); validácia **C12**, úloha A1 — **NOT RUN** |
+| Súvisiace nálezy, zmeny, prevádzková a validačná evidencia | nálezy z C06 **F-01** (pásmo databázy, oprava `8b1083b`) a **F-02** (hranica, `fe6c298`) — evidence *C07*; **CR-08** (C08 rozhodnutie, C09 implementácia, termín rozhodnutia v odpovedi potvrdenia); odpovede cez Reservation Store — [PR #16](https://github.com/thspowered/SWI-LAB/pull/16); prevádzka **C10** — situácie úspešné potvrdenie, zamietnutá kolízia, výpadok databázy (F-04 opravené, I-04 otvorené); **I-02** — 50 súbežných potvrdení, p95 276 ms, hranica 1 s; prezentácia `docs/SWI-LAB_confirm_krok_za_krokom.pptx` ([PR #10](https://github.com/thspowered/SWI-LAB/pull/10)); validácia **C12** (2026-12-06, jeden účastník mimo tímu): úloha A1 — rezervácia `CONFIRMED`, ale o hodinu neskôr (čas zadaný so `Z`), účastník o tom nevedel → **NESPRÁVNE PRESVEDČENIE**; evidence *C12*, zistenie Z-1, výpisy [docs/c12-vypisy.md](docs/c12-vypisy.md) |
 
 - **Známe obmedzenia v tomto rozsahu:** bez prihlasovania — identita je UUID
   v požiadavke (BR-06); ID rezervácie má používateľ iba z odpovede, čítacia
   operácia nie je (TBD-09, I-01); BR-02 chráni zámok v aplikácii, nie
   databáza (ADR-01, prijatý dôsledok); dotaz na prekryv bez indexu (R-08);
-  `/health` nekontroluje databázu (I-04); či používateľ výsledok pochopí, je
-  zatiaľ neoverené — C12 **NOT RUN**.
+  `/health` nekontroluje databázu (I-04); **C12 Z-1:** nový používateľ cez
+  `/docs` zadal pražský čas so `Z` (UTC) a potvrdil rezerváciu o hodinu
+  neskôr, než chcel — operácia je správna podľa špecifikácie, cieľ
+  používateľa nedosiahnutý; navrhnutá úprava (príklad času s `+01:00`, veta
+  v README a na kartách) nie je implementovaná.
 
 ## 4. Index existujúcich výstupov
 
@@ -106,7 +109,7 @@ posledný beh na `c7514b9` `success`.
 | **C09** — výsledok zmeny, review, integrácia / regresia, build / CI, čistý checkout, release | README *C09 — Integration, CI and Release Record* (tabuľka *Záznam*); evidence *C09 — Integrácia, CI a reprodukovateľný release* (vetva A: lock, skript, artefakt, CI; vetva B: CR-08, rollback, identita artefaktu, review a nezávislá reprodukcia); ADR-02, DD-8, DD-9; `.github/workflows/ci.yml`, `scripts/ci_check.sh`, `requirements*.lock`, `scripts/cr08_*.sql`; [PR #12](https://github.com/thspowered/SWI-LAB/pull/12)–[#15](https://github.com/thspowered/SWI-LAB/pull/15); tag `c09-release` (RC 0.4.0 **CONDITIONAL**, wheel `cf090f0b…`). |
 | **C10** — štyri prevádzkové situácie, pozorované výsledky a logy | evidence *C10 — Prevádzka* (*C10 — záznam*, *Návrh pred behom*, behy 3–5, *Čo C10 nepokrýva*); `scripts/c10_provoz.py`, `src/swilab/logs.py`, `tests/test_provoz.py`; README *C10* a *C10 Definition of Done*; [PR #17](https://github.com/thspowered/SWI-LAB/pull/17); verzia 0.4.1. Meranie ADR-01: evidence *I-02*, `scripts/i02_*.py`, [PR #18](https://github.com/thspowered/SWI-LAB/pull/18). |
 | **C11** — všetky štyri plány validácie A–D | evidence *C11 — Plán validácie A–D*; karty účastníka [docs/c11-karty-ucastnika.md](docs/c11-karty-ucastnika.md); `scripts/c11_seed.py`; README *C11* a *C11 Definition of Done*; [PR #19](https://github.com/thspowered/SWI-LAB/pull/19), [PR #20](https://github.com/thspowered/SWI-LAB/pull/20); tag `c11-plan-validacie`. |
-| **C12** — vykonaná validácia, zistenia, záver | evidence *C12 — Vykonaná validácia*: výber B → A so zdôvodnením a zmeny protokolu zapísané pred vykonaním; výsledky **NOT RUN** — **[DOPLNIŤ po sedení]** |
+| **C12** — vykonaná validácia, zistenia, záver | evidence *C12 — Vykonaná validácia* (výber a zmeny protokolu pred vykonaním, záznam, odchýlky, zistenia Z-1–Z-5, rozhodnutie); vyplnené formuláre A a B v časti *C11*; výpisy stavu a požiadavky [docs/c12-vypisy.md](docs/c12-vypisy.md). 2026-12-06, kód `ea55a6f`, jeden účastník mimo tímu: A1 NESPRÁVNE PRESVEDČENIE, A2 ÚSPECH, B — čakanie na vedúceho pochopené, čas o hodinu inak |
 
 ## 5. Záverečné technické zhodnotenie
 
@@ -125,10 +128,13 @@ posledný beh na `c7514b9` `success`.
   použiteľné end-to-end bez oznámení a čítacej operácie (vedúci sa o žiadosti
   nedozvie, žiadosť po 48 h prepadne — R-07); I-04 — `/health` nehlási
   výpadok databázy; R-08 — dotaz na prekryv bez indexu; bez prihlasovania
-  (BR-06); lehota 48 h cez víkend (`CA-1`); používateľská validácia C12
-  **NOT RUN** — **[DOPLNIŤ po sedení]**.
-- **Rozhodnutie o vydaní:** **CONDITIONAL** *(návrh; potvrdí sa po C12)* —
+  (BR-06); lehota 48 h cez víkend (`CA-1`); **C12 Z-1** — nový používateľ
+  zadá čas so `Z` a potvrdí iný termín, než chce, bez toho, aby to zistil;
+  validácia mala jedného účastníka (evidence *C12*, obmedzenia).
+- **Rozhodnutie o vydaní:** **CONDITIONAL** —
   pre rozsah „HTTP API pre integrujúceho vývojára, päť operácií": funkčné
   a overené testami, mutáciami, test cases cez HTTP a prevádzkou (časti 2
-  a 3). Podmienky sú obmedzenia vyššie, najmä I-01 a I-04; nadväzuje na RC
-  0.4.0 `c09-release` (CONDITIONAL).
+  a 3). Podmienky sú obmedzenia vyššie, najmä I-01, I-04 a Z-1 z C12: pre
+  používateľa bez znalosti zápisu času nie je `/docs` bezpečné rozhranie —
+  klient (portál) musí čas posielať s pásmom. Nadväzuje na RC 0.4.0
+  `c09-release` (CONDITIONAL).

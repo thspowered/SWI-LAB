@@ -3020,8 +3020,8 @@ Nadbytočné rezervácie, ktoré účastník cestou vytvorí (napr. opustené
 
 | Úloha | Čas / pozorované akcie | Chyby | Pomoc | Slová pri „hotovo" a čo si účastník myslí | Skutočný readback | Kategória a interpretácia |
 | ----- | ---------------------- | ----- | ----- | ----------------------------------------- | ----------------- | ------------------------- |
-| A1 | *nezistené* | *nezistené* | *nezistené* | *nezistené* | **NOT RUN** | *až po vykonaní* |
-| A2 | *nezistené* | *nezistené* | *nezistené* | *nezistené* | **NOT RUN** | *až po vykonaní* |
+| A1 | 2026-12-06; vytvorenie 2× (`201`, dva `DRAFT`) → dostupnosť iba s dátumom `2027-01-11` → `422` 2× → kontrolu vzdal → potvrdenie (`200`, `CONFIRMED`). `reservation_id` dlhšie hľadal, potom ho vzal z odpovede vytvorenia. Čas zadal ako `…T10:00:00.795Z` — `Z` a milisekundy ostali z predvyplneného príkladu v `/docs` | `422 timezone_aware` pri dostupnosti | **[DOPLNIŤ]** | slová nezaznamenané doslova. Na otázku, na kedy má študent mikroskop: **10–11**. Čo znamená `Z`, nevedel | `d3b710dd…` mikroskop po 11. 1. 2027 **11:00–12:00** (10:00Z–11:00Z) `CONFIRMED`; navyše `43e29f0a…` `DRAFT` v tom istom čase. Mikroskop 10:00–11:00 ostáva `AVAILABLE` ([výpisy](c12-vypisy.md)) | **NESPRÁVNE PRESVEDČENIE** — rezervácia je záväzná, ale o hodinu neskôr, než mala byť; účastník o tom nevie |
+| A2 | hneď `cancel` s ID z karty a účtom študenta (`200`, `CANCELLED`, `changed: true`) | žiadne | **[DOPLNIŤ]** | hlásil zrušené (nezaznamenané doslova) | `d0001` `CANCELLED`; centrifúga po 11. 1. 14:00–15:00 `AVAILABLE` | **ÚSPECH** |
 
 ### B — Štruktúrovaný rozhovor a použitie
 
@@ -3067,10 +3067,10 @@ Nadbytočné rezervácie, ktoré účastník cestou vytvorí (napr. opustené
 
 | Otázka / časť | Doslovný výrok | Očakávanie, ktoré z neho vyplýva |
 | ------------- | -------------- | -------------------------------- |
-| 1 – 5 | *nezistené* | *nezistené* |
-| sonda — priebeh a slová pri „hotovo" | *nezistené* | — |
-| sonda — skutočný readback | **NOT RUN** | — |
-| porovnanie očakávania a stavu | *až po vykonaní* | — |
+| 1 – 5 | **[DOPLNIŤ]** | **[DOPLNIŤ]** |
+| sonda — priebeh a slová pri „hotovo" | vytvorenie (`201`) → potvrdenie (`200`, `PENDING_APPROVAL` s termínom rozhodnutia); ID už poznal z A a nezaváhal. Videl, že nejde o potvrdenú rezerváciu, skúsil `approve` so svojím ID → `403` (iba vedúci), nechal to tak: čaká na vedúceho a jeho schválenie (parafráza moderátora). Čas zadal opäť so `Z`. Bez vyzvania povedal (parafráza): bolo by fajn mať niekde napísané, ktoré prístroje potrebujú schválenie niekým iným a ktoré nie, a dostať e-mail, keď sa žiadosť schváli | — |
+| sonda — skutočný readback | `a037a373…` spektrometer ut 12. 1. 2027 **10:00–11:00** (09:00Z–10:00Z), `PENDING_APPROVAL`, termín rozhodnutia 8. 12. 2026 23:32 = vznik 6. 12. 23:32 + 48 h (čas potvrdenia pozorovateľ nezapísal). Spektrometer 9:00–10:00 `AVAILABLE` ([výpisy](c12-vypisy.md)) | — |
+| porovnanie očakávania a stavu | Stav rozhodovania pochopil správne: žiadosť čaká na vedúceho, termín rozhodnutia videl a sám si ju schváliť nesmie. Čas nie: myslel si **9–10**, má 10–11 | — |
 
 ### C — Scenárové akceptačné posúdenie
 
@@ -3187,7 +3187,7 @@ swilab.main:app`, `python scripts/c11_seed.py reset`.
 
 ---
 
-## C12 — Vykonaná validácia (výber a zmeny protokolu zapísané pred vykonaním; výsledky `NOT RUN`)
+## C12 — Vykonaná validácia
 
 Vykonáva sa plán C11 pod tagom `c11-plan-validacie` (`bad9a8d`). Táto časť
 obsahuje výber metódy, zmeny protokolu, ktoré zadanie C12 žiada zapísať
@@ -3257,9 +3257,49 @@ Dĺžka: B asi 15 min (päť otázok, sonda s limitom 10 min), A najviac 30 min
 
 | Položka | Záznam |
 | ------- | ------ |
-| **Metóda a otázka** | B → A — výber a zdôvodnenie vyššie; protokol: C11, časti *B* a *A* |
-| **Vykonanie** | dátum: **NOT RUN** · commit: *zapíše sa* · účastník **P1**, rola: *zapíše sa* (proxy áno / nie) · podmienky: notebook tímu, `/docs`, vytlačené karty |
-| **Výsledky** | formuláre B a A v časti C11 — **NOT RUN** |
-| **Zistenia** | *až po vykonaní* — čo fungovalo, čo nie a ktoré tvrdenie to podporuje alebo spochybňuje (deklarovaná funkcia Confirm, R-07, I-01) |
-| **Rozhodnutie** | *až po vykonaní* — čo ponechať, zmeniť alebo ďalej overiť a prečo |
-| **Obmedzenia** | známe vopred: jeden účastník, umelá situácia — závery sa nezovšeobecňujú; v A je účastník iba proxy za vývojára portálu; `/docs` je nástroj vývojára, nie rozhranie pre študenta; A nie je prvé stretnutie so systémom, účastník už v sonde B použil `/docs`. Ďalšie podľa priebehu. |
+| **Metóda a otázka** | A (obe úlohy) a praktická časť B — výber a zdôvodnenie vyššie, poradie nakoniec A → B (odchýlka 1); protokol: C11, časti *A* a *B* |
+| **Vykonanie** | 2026-12-06 večer, `main` `d8ff101`, kód `ea55a6f` (0.4.1); notebook tímu, čistá databáza, `c11_seed.py reset` pred sedením. Účastník **P1**: **[DOPLNIŤ rola]**, súhlas **[DOPLNIŤ]**. Moderátor a pozorovateľ T. Hrubý. Kontrolu stavu spúšťal z terminálu tímu asistent Claude Code na pokyn moderátora, hneď po hlásení účastníka; účastník výpisy nevidel |
+| **Výsledky** | formuláre A a B v časti C11 vyššie; výpisy stavu a požiadavky z logu: [`docs/c12-vypisy.md`](c12-vypisy.md). **A1 NESPRÁVNE PRESVEDČENIE, A2 ÚSPECH**; B: stav žiadosti pochopený správne, čas nie |
+| **Zistenia** | Z-1 až Z-5 nižšie |
+| **Rozhodnutie** | nižšie |
+| **Obmedzenia** | jeden účastník, jedno sedenie — závery sa nezovšeobecňujú. V A je účastník iba proxy za vývojára portálu. `/docs` je nástroj vývojára, nie rozhranie pre študenta. B nebola prvé stretnutie so systémom (odchýlka 1), takže o tom, ako nováčik chápe stavy, hovorí málo. Slová pri „hotovo" sú parafráza, nie doslovný záznam (odchýlka 5) |
+
+### Odchýlky od protokolu (zapísané po vykonaní)
+
+1. **Poradie A → B** namiesto B → A. Pri B už účastník poznal z A vytvorenie,
+   potvrdenie a `reservation_id`.
+2. **Pred B sa dáta neresetovali.** B pracovala so spektrometrom, ktorý A
+   nepoužíva — výpis po B tým nie je ovplyvnený.
+3. **Rozhovor B (päť otázok):** **[DOPLNIŤ]**.
+4. **Čas potvrdenia v B pozorovateľ nezapísal.** Termín rozhodnutia
+   (8. 12. 23:32) sa preto porovnal s časom vzniku rezervácie v databáze
+   (6. 12. 23:32) — zhoda na minútu, nie nezávislý údaj pozorovateľa.
+5. **Slová pri „hotovo" sa nezapísali doslova.** Zapísaná je parafráza
+   moderátora a odpovede na otázku, na kedy má študent prístroj.
+6. Časy úloh: **[DOPLNIŤ / nezaznamenané]**.
+
+### Zistenia
+
+| # | Zistenie | Ktoré tvrdenie podporuje alebo spochybňuje |
+| - | -------- | ------------------------------------------ |
+| Z-1 | **Časové pásmo.** V oboch úlohách s časom (A1, B) je rezervácia o hodinu neskôr, než chcel. Pražský čas zadal so `Z` z predvyplneného príkladu v `/docs`, čo znamená UTC; čo `Z` znamená, nevedel, a nesprávny čas nespozoroval ani v odpovedi (`10:00:00.795000Z`). Karta pritom uvádza, že časy sú v čase laboratória, UTC+01:00 | **Spochybňuje** deklarovanú funkciu Confirm z pohľadu používateľa: operácia funguje podľa špecifikácie (BR-01 — okamih s pásmom; výpis to potvrdzuje), ale cieľ „mať mikroskop 10–11" nový používateľ cez `/docs` nedosiahol a nevie o tom |
+| Z-2 | Kontrola dostupnosti iba s dátumom skončila `422 Input should have timezone info` a účastník ju vzdal | spochybňuje zrozumiteľnosť chybových odpovedí pre nováčika |
+| Z-3 | Žiadosť `PENDING_APPROVAL` a termín rozhodnutia pochopil; schváliť si ju sám nemohol (`403`). Chcel by vopred vedieť, ktoré prístroje schvaľovanie potrebujú, a dostať e-mail po schválení | **podporuje** BR-07 a AC-06 (termín v odpovedi pomohol pochopiť, že čaká — R-07); **potvrdzuje** I-01 z pohľadu používateľa (`TBD-03` oznámenia, `TBD-09` čítanie) |
+| Z-4 | Po vytvorení rezerváciu potvrdil „pre istotu", v `DRAFT` neostal. Vytvoril jednu rezerváciu navyše (opustený `DRAFT`, prístroj neblokuje). `reservation_id` dlhšie hľadal a nakoniec ho vzal z odpovede vytvorenia | podporuje poradie operácií v README; potvrdzuje chýbajúcu čítaciu operáciu (I-01) |
+| Z-5 | Zrušenie podľa ID z karty zvládol hneď | podporuje OP-04 |
+
+### Rozhodnutie
+
+- **Ponechať:** sémantiku času v API (okamih s pásmom podľa BR-01) — uložené
+  dáta sú správne a otestované; pravidlo BR-07; poradie vytvorenie →
+  potvrdenie.
+- **Zmeniť (navrhnuté, v tomto odovzdaní neimplementované):** (a) príklad
+  času v `/docs` s pásmom laboratória `+01:00` namiesto `Z`; (b) v README
+  *Operácie* a na kartách jedna veta, čo znamená `Z` a že čas sa zadáva
+  s `+01:00`; (c) chybová odpoveď pri čase bez pásma s príkladom správneho
+  zápisu. Testovaná a odovzdaná verzia ostáva 0.4.1, Z-1 je v
+  `SUBMISSION.md` priznané obmedzenie.
+- **Ďalej overiť:** po zmenách (a) a (b) zopakovať úlohu A1 s novým
+  účastníkom.
+- **I-01** ostáva otvorené — výsledok C12 ho potvrdzuje ako skutočnú potrebu
+  používateľa, nielen technickú medzeru.
