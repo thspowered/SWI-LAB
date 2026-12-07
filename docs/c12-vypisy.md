@@ -1,7 +1,7 @@
 # C12 — výpisy stavu a požiadavky účastníka
 
 Dôkaz k časti *C12* v [evidence-and-evolution.md](evidence-and-evolution.md).
-Sedenie 2026-12-06, `main` `d8ff101`, kód `ea55a6f` (0.4.1), čistá databáza
+Sedenie 2026-12-06, commit `d8ff101` (vetva PR #21), kód `ea55a6f` (0.4.1), čistá databáza
 a `scripts/c11_seed.py reset` pred sedením. Výpisy sú výstup
 `c11_seed.py stav` (SQL novým spojením, iba čítanie) a `GET availability`,
 spustené z terminálu tímu hneď po hlásení účastníka. Účastník ich nevidel.

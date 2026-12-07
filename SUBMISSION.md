@@ -22,9 +22,10 @@ ako medzera.
   **`ea55a6f`**, verzia **0.4.1**, od C10 nezmenený; wheel
   `swilab-0.4.1-py3-none-any.whl`, SHA256
   `71239070d792617b1fb4f88064956bad88c09d3dc392b1b74b786f8b7bdf345b`.
-  Historické baseline sú tagy `c02-baseline-v0.2`, `c03-architecture`,
-  `c05-detailed-design`, `c08-controlled-change`, `c09-release` (RC 0.4.0),
-  `c11-plan-validacie` — v repozitári na GitHube.
+  Historické baseline (tag → commit, v repozitári na GitHube):
+  `c02-baseline-v0.2` → `38486dc`, `c03-architecture` → `63ec3f7`,
+  `c05-detailed-design` → `c7df7a0`, `c08-controlled-change` → `10677ca`,
+  `c09-release` → `fd8a16f` (RC 0.4.0), `c11-plan-validacie` → `bad9a8d`.
 - **Build, spustenie, testy:** [README.md](README.md) *Ako to spustiť*
   (venv z `requirements-dev.lock`, `docker compose up -d --wait db`,
   `pytest`, `uvicorn swilab.main:app`). Celá kontrola ako v CI jedným
@@ -40,7 +41,7 @@ ako medzera.
 
 ## 2. Stav produktu
 
-Posledný beh celej kontroly: **2026-12-06** na `main` `ed66fec` (kód
+Posledný beh celej kontroly: **2026-12-06** na commite `ed66fec` (vetva PR #21, kód
 `ea55a6f`), čistý venv z locku — `322 passed` pri UTC aj pri
 `PGTZ=Europe/Prague`, 51 mutácií / 0 prežilo, `TC-C08-01..03` PASS, wheel
 zhodný s C10 ([evidence, *C12 → Testovaná verzia*](docs/evidence-and-evolution.md)).
@@ -55,7 +56,7 @@ posledný beh na `c7514b9` `success`.
 | **Cancel Reservation** (OP-04) | YES — §6, REQ-07, REQ-08, REQ-09, REQ-14; BR-03 | YES — diagrams §3.4; C05.6 detailná sekvencia *Cancel*, tabuľka `cancel_decision` | YES — `cancel_reservation` | YES | `test_cancel_confirmed_frees_instrument`, `test_cancel_confirmed_boundary` (60 min), `test_cancel_is_idempotent`, `test_cancel_by_foreign_student_is_forbidden` (`test_operations.py`); `test_http_cancel_*` (`test_api.py`) |
 | **Schvaľovanie** (C02 v0.2: OP-05 approve / reject; v0.4: lehota 48 h, CR-08) | YES — §7, REQ-11, REQ-12, REQ-15; BR-07, BR-08; [change-impact-c02.md](docs/change-impact-c02.md) | YES — diagrams §2 a §3.5; C05 `expiry_decision`; DD-8, DD-9 | YES — `decide_reservation`, `expire_request_if_dead`, `rules.decision_deadline` | YES | `tests/test_approval.py` (41 testovacích funkcií, napr. `test_supervisor_approves_request`, `test_supervisor_rejects_request_and_frees_instrument`, `test_approval_rechecks_overlap`, `test_expiry_boundary`, `test_approval_at_the_48h_boundary`); `TC-C08-01`, `TC-C08-03`. **Medzera I-01:** bez oznámení (TBD-03) a bez čítacej operácie (TBD-09) sa vedúci o žiadosti nedozvie — end-to-end použiteľné iba cez API s poznaným ID |
 | **BR-02 — invariant exkluzívneho prístroja** | YES — §2 BR-02 | YES — ADR-01 (jediný vlastník, zámok nad riadkom prístroja); C05 *Invariant Guard* | YES — `_lock_instrument` (`FOR NO KEY UPDATE`), `_overlapping_blocking`, `enter_blocking_state` | YES | `tests/test_concurrency_req05.py` (súbeh na PostgreSQL), `tests/test_architecture_conformance.py`; meranie I-02 — 50 súbežných potvrdení, BR-02 drží. **Prijatý dôsledok ADR-01:** databáza invariant nevynucuje (zápis mimo aplikácie ho obíde); dotaz na prekryv bez indexu (R-08) |
-| **Ostatné pravidlá** BR-01, BR-03 až BR-08 | YES — spec §2 | YES — C05.4, C05.8 | YES — `domain/rules.py`, `domain/transitions.py` | YES | `tests/test_transitions.py`, `tests/test_lifecycle_contracts.py`; mutácie `scripts/mutation_check.py`. **PARTLY BR-06:** identita je UUID v požiadavke, prihlasovanie produkt nemá (zjednodušenie v0.1) |
+| **Ostatné pravidlá** BR-01, BR-03 až BR-08 | YES — spec §2 | YES — C05.4, C05.8 | YES, BR-06 PARTLY — `domain/rules.py`, `domain/transitions.py` | YES | `tests/test_transitions.py`, `tests/test_lifecycle_contracts.py`; mutácie `scripts/mutation_check.py`. **PARTLY BR-06:** identita je UUID v požiadavke, prihlasovanie produkt nemá (zjednodušenie v0.1) |
 
 ## 3. Deklarovaná dokončená funkcionalita
 
