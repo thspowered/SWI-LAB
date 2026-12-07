@@ -1045,6 +1045,8 @@ nesúvisí. Tag `c05-detailed-design` je nastavený na merge commit `c7df7a0`
 (`12e24b3`) opisovala stav pred opravami; F-01 a F-02 sú odvtedy uzavreté
 v `8b1083b` a `fe6c298`.
 **Zdroj:** nezávislé review cudzieho tímu podľa L06, 2026-10-26.
+**Opačný smer C06:** náš posudok projektu tímu Hospoda Devs je v
+[`docs/c06-posudok-hospoda-devs.md`](c06-posudok-hospoda-devs.md).
 
 Nálezy sme reprodukovali na hodnotenej baseline, nie na opise v review.
 Prostredie: PostgreSQL 16 z `docker-compose.yml`, Python 3.12.
@@ -1259,11 +1261,21 @@ plán skóre neznižuje.
 - **Stratégia:** MITIGATE — pomenovať planning gap a odstrániť ho.
 - **Opatrenie / owner / termín:** zapísať work packages pre CP2 s vlastníkmi
   a termínmi. Owner: Tomáš Hrubý, do 2026-11-09.
-- **Dôkaz účinnosti:** existujúci plán v repozitári. Stav: **neoverené**.
+- **Dôkaz účinnosti:** existujúci plán v repozitári. Stav: **opatrenie
+  nevykonané** — plán s work packages do 2026-11-09 nevznikol. Neskorší návrh
+  (2026-11-29, s novými funkciami pre CP2) sa do repozitára nezapísal: po
+  zadaní záverečného odovzdania sa jeho rozsah ukázal ako zbytočný.
 - **Očakávané reziduálne:** L=1, I=2 → LOW (2).
-- **Skutočné reziduálne:** **NOT VERIFIED.**
+- **Skutočné reziduálne:** **NOT VERIFIED** — opatrenie neprebehlo, skóre sa
+  neznižuje.
 - **Prijatie:** rozhodnutie tímu.
 - **Monitoring / trigger:** zadanie CP2; akákoľvek zmena rozsahu.
+- **Spúšťač nastal 2026-12-06:** zadanie záverečného odovzdania — CP1 aj CP2
+  sa hodnotia z jedného ZIPu, samostatný checkpoint CP2 nie je a nové funkcie
+  sa nevyžadujú. Zvyšná práca je vymenovaná a kód nemení: vykonať C12 (časť
+  *C12* na konci dokumentu), vyplniť `SUBMISSION.md`, označiť odovzdanú
+  verziu a zostaviť ZIP. Riziko sa zmenšilo zúžením rozsahu, nie opatrením;
+  uzavrie sa odovzdaním.
 
 ### R-06 — technické: schválenie čakajúce na zámok prejde po lehote *(C08, CR-08)*
 
@@ -2898,7 +2910,11 @@ potom trvá 0,03 ms pri oboch objemoch a p95 ostáva okolo 155 ms.
 5. **Druhý stroj — K-1 až K-3 PASS**, hranice nižšie (140 a 850 000).
    ADR-01 sa neotvára.
 
-## C11 — Plán validácie A–D (príprava; výsledky `NOT RUN`)
+## C11 — Plán validácie A–D
+
+*Od C12 sú formuláre metód A a B nižšie vyplnené výsledkami sedenia
+(časť C12). Plán bez výsledkov, tak ako bol pred C12, je pod tagom
+`c11-plan-validacie`.*
 
 Štyri pripravené spôsoby validácie SWI-LAB nad tým, čo produkt **naozaj
 má**: päť operácií cez HTTP API a interaktívnu dokumentáciu `/docs`. Nová
@@ -3008,8 +3024,8 @@ Nadbytočné rezervácie, ktoré účastník cestou vytvorí (napr. opustené
 
 | Úloha | Čas / pozorované akcie | Chyby | Pomoc | Slová pri „hotovo" a čo si účastník myslí | Skutočný readback | Kategória a interpretácia |
 | ----- | ---------------------- | ----- | ----- | ----------------------------------------- | ----------------- | ------------------------- |
-| A1 | *nezistené* | *nezistené* | *nezistené* | *nezistené* | **NOT RUN** | *až po vykonaní* |
-| A2 | *nezistené* | *nezistené* | *nezistené* | *nezistené* | **NOT RUN** | *až po vykonaní* |
+| A1 | 2026-12-06; vytvorenie 2× (`201`, dva `DRAFT`) → dostupnosť iba s dátumom `2027-01-11` → `422` 2× → kontrolu vzdal → potvrdenie (`200`, `CONFIRMED`). `reservation_id` dlhšie hľadal, potom ho vzal z odpovede vytvorenia. Čas zadal ako `…T10:00:00.795Z` — `Z` a milisekundy ostali z predvyplneného príkladu v `/docs` | `422 timezone_aware` pri dostupnosti | žiadna — moderátor na začiatku iba povedal, nech pracuje s tým, čo má k dispozícii, a podľa toho, čo žiada karta | slová nezaznamenané doslova. Na otázku, na kedy má študent mikroskop: **10–11**. Čo znamená `Z`, nevedel | `d3b710dd…` mikroskop po 11. 1. 2027 **11:00–12:00** (10:00Z–11:00Z) `CONFIRMED`; navyše `43e29f0a…` `DRAFT` v tom istom čase. Mikroskop 10:00–11:00 ostáva `AVAILABLE` ([výpisy](c12-vypisy.md)) | **NESPRÁVNE PRESVEDČENIE** — rezervácia je záväzná, ale o hodinu neskôr, než mala byť; účastník o tom nevie |
+| A2 | hneď `cancel` s ID z karty a účtom študenta (`200`, `CANCELLED`, `changed: true`) | žiadne | žiadna | hlásil zrušené (nezaznamenané doslova) | `d0001` `CANCELLED`; centrifúga po 11. 1. 14:00–15:00 `AVAILABLE` | **ÚSPECH** |
 
 ### B — Štruktúrovaný rozhovor a použitie
 
@@ -3055,10 +3071,10 @@ Nadbytočné rezervácie, ktoré účastník cestou vytvorí (napr. opustené
 
 | Otázka / časť | Doslovný výrok | Očakávanie, ktoré z neho vyplýva |
 | ------------- | -------------- | -------------------------------- |
-| 1 – 5 | *nezistené* | *nezistené* |
-| sonda — priebeh a slová pri „hotovo" | *nezistené* | — |
-| sonda — skutočný readback | **NOT RUN** | — |
-| porovnanie očakávania a stavu | *až po vykonaní* | — |
+| 1 – 5 | **nepoložené** — účastník laboratórne prístroje nepoužíva, otázky na jeho dnešnú prax sa naňho nevzťahujú; moderátor dal rovno kartu B (odchýlka 3 v časti C12) | — |
+| sonda — priebeh a slová pri „hotovo" | vytvorenie (`201`) → potvrdenie (`200`, `PENDING_APPROVAL` s termínom rozhodnutia); ID už poznal z A a nezaváhal. Videl, že nejde o potvrdenú rezerváciu, skúsil `approve` so svojím ID → `403` (iba vedúci), nechal to tak: čaká na vedúceho a jeho schválenie (parafráza moderátora). Čas zadal opäť so `Z`. Bez vyzvania povedal (parafráza): bolo by fajn mať niekde napísané, ktoré prístroje potrebujú schválenie niekým iným a ktoré nie, a dostať e-mail, keď sa žiadosť schváli | — |
+| sonda — skutočný readback | `a037a373…` spektrometer ut 12. 1. 2027 **10:00–11:00** (09:00Z–10:00Z), `PENDING_APPROVAL`, termín rozhodnutia 8. 12. 2026 23:32 = vznik 6. 12. 23:32 + 48 h (čas potvrdenia pozorovateľ nezapísal). Spektrometer 9:00–10:00 `AVAILABLE` ([výpisy](c12-vypisy.md)) | — |
+| porovnanie očakávania a stavu | Bez rozhovoru sa nedá porovnať očakávanie z otázok 2 a 3; porovnané je iba to, čo povedal po sonde. Stav rozhodovania pochopil správne: žiadosť čaká na vedúceho, termín rozhodnutia videl a sám si ju schváliť nesmie. Čas nie: myslel si **9–10**, má 10–11 | — |
 
 ### C — Scenárové akceptačné posúdenie
 
@@ -3172,3 +3188,130 @@ Nadbytočné rezervácie, ktoré účastník cestou vytvorí (napr. opustené
 karty (po jednej) a časť README *Operácie*, prázdne formuláre z tejto časti.
 Pred príchodom účastníka: `docker compose up -d --wait db`, `uvicorn
 swilab.main:app`, `python scripts/c11_seed.py reset`.
+
+---
+
+## C12 — Vykonaná validácia
+
+Vykonáva sa plán C11 pod tagom `c11-plan-validacie` (`bad9a8d`). Táto časť
+obsahuje výber metódy, zmeny protokolu, ktoré zadanie C12 žiada zapísať
+**pred** vykonaním, a záznam výsledku v tvare zo zadania C12. Priebeh
+a výroky sa zapisujú do formulárov metód B a A v časti C11 vyššie; tu je
+súhrn s odkazmi.
+
+### Výber metódy a otázka
+
+**Vykonajú sa metódy B → A s tým istým účastníkom** — poradie podľa C11
+(*Ak sa s tým istým účastníkom vykoná viac metód*).
+
+- **A — pozorované úlohy** odpovedá na hlavnú otázku produktu: dosiahne nový
+  používateľ stav `CONFIRMED` a vie povedať, že rezervácia je záväzná? Úloha
+  A1 je **Confirm Reservation** — funkcia, ktorú deklarujeme ako dokončenú
+  (`SUBMISSION.md`, časť 3). A2 je zrušenie vlastnej rezervácie.
+- **B — rozhovor a sonda** ide pred A, lebo meria, ako účastník chápe
+  žiadosť, o ktorej ešte rozhoduje vedúci (`PENDING_APPROVAL` s termínom
+  rozhodnutia). Odpovedá na otvorené tvrdenie z R-07: či žiadateľovi termín
+  v odpovedi naozaj pomôže, test nedokazuje, ukázať to môže až validácia. Po
+  A by účastník už vedel, že vytvorenie je iba `DRAFT`.
+- **C sa nevykoná:** účastník v nej posudzuje za vedúceho laboratória, čo
+  študent iného tímu nie je, a scenár C2 vykonáva tím, nie účastník.
+- **D sa nevykoná:** prechádza tou istou cestou ako A (vytvorenie,
+  potvrdenie, zrušenie) a predĺžila by sedenie o 20–25 min.
+
+Dĺžka: B asi 15 min (päť otázok, sonda s limitom 10 min), A najviac 30 min
+(dve úlohy po 15 min). Pred B aj pred A `python scripts/c11_seed.py reset`.
+
+### Zmeny protokolu C11 (zapísané pred vykonaním)
+
+1. **Metódu vybral tím, nie cvičiaci.** C11 nechávalo výber na cvičiaceho,
+   zadanie C12 ho dáva tímu — výber a zdôvodnenie sú vyššie.
+2. **Účastník** je človek mimo tímu, ktorý SWI-LAB dosiaľ nevidel (zadanie
+   C12). Súhlas s účasťou ústne pred začiatkom. V zázname iba označenie
+   **P1** a rola, žiadne meno ani kontakt. Ak je to študent iného tímu
+   predmetu SWI, platí limit z C11 (*Kto môže byť proxy účastníkom*).
+3. **Sedenie najneskôr 10. 1. 2027 9:00** (čas laboratória). Seed dáta majú
+   termíny v januári 2027: potvrdenie po začiatku rezervácie je zamietnuté
+   (`ALREADY_STARTED`), a ak sa žiadosť v B podá menej než 48 h pred jej
+   začiatkom (ut 12. 1. 9:00), termín rozhodnutia je začiatok rezervácie,
+   nie podanie + 48 h (BR-08) — kritérium B by neplatilo. Neskoršie sedenie
+   znamená posunúť termíny v `scripts/c11_seed.py` a zapísať to sem ako ďalšiu
+   zmenu.
+4. Iné zmeny nie sú: karty, kritériá, kategórie výsledku, pravidlá pomoci
+   a readback platia, ako sú v C11.
+
+### Testovaná verzia a príprava
+
+- Kód aplikácie **`ea55a6f`** (verzia 0.4.1), od C10 nezmenený —
+  `git diff ea55a6f -- src pyproject.toml` je na `main` prázdny. Commit
+  `main`, na ktorom sedenie prebehne, sa zapíše do záznamu nižšie.
+- **Overené 2026-12-06** na `ed66fec` (macOS arm64, Python 3.12.11, čistý
+  venv z `requirements-dev.lock`, PostgreSQL 16 z `docker-compose.yml`):
+  `scripts/ci_check.sh` všetkých 6 krokov — `322 passed` pri UTC aj pri
+  `PGTZ=Europe/Prague`, 51 mutácií / 0 prežilo, `TC-C08-01..03` PASS, wheel
+  `swilab-0.4.1-py3-none-any.whl` SHA256 `71239070…f345b`, bajtovo rovnaký
+  ako v C10. `c11_seed.py reset` → `POČIATOČNÝ STAV OK`; `stav` vypíše
+  `d0001` a `d0002` podľa plánu, BR-02 bez prekryvu. Žiadna úloha z kariet
+  sa pri tom nevykonala.
+- Na sedenie: karty B a A z `docs/c11-karty-ucastnika.md` (vytlačené, po
+  jednej), časť README *Operácie (baseline v0.4)*, prázdne formuláre B a A,
+  postup spustenia z C11 (*Na C12 priniesť*). Čas podania žiadosti v B
+  zapisuje pozorovateľ z hodín notebooku tímu.
+
+### Záznam výsledku (tvar zo zadania C12)
+
+| Položka | Záznam |
+| ------- | ------ |
+| **Metóda a otázka** | **A** (obe úlohy) — vykonaná celá; z **B iba praktická sonda bez rozhovoru** (odchýlky 1 a 3), výsledok sondy je doplnok k A, nie samostatná metóda. Výber a zdôvodnenie vyššie; protokol: C11, časti *A* a *B* |
+| **Vykonanie** | 2026-12-06 večer, commit `d8ff101` (vetva PR #21, kód `ea55a6f`, 0.4.1); notebook tímu, čistá databáza, `c11_seed.py reset` pred sedením. Účastník **P1**: študent inej fakulty, nie je v predmete SWI, mimo tímu, SWI-LAB predtým nevidel; s účasťou a zapisovaním ústne súhlasil. Laboratórne prístroje nepoužíva — v A je proxy za vývojára portálu a v B proxy za študenta, ktorý prístroje rezervuje. Na začiatku asi 2 min čítal karty a prezeral `/docs`. Moderátor a pozorovateľ T. Hrubý. Kontrolu stavu spúšťal z terminálu tímu asistent Claude Code na pokyn moderátora, hneď po hlásení účastníka; účastník výpisy nevidel |
+| **Výsledky** | formuláre A a B v časti C11 vyššie; výpisy stavu a požiadavky z logu: [`docs/c12-vypisy.md`](c12-vypisy.md). **A1 NESPRÁVNE PRESVEDČENIE, A2 ÚSPECH**; B: stav žiadosti pochopený správne, čas nie |
+| **Zistenia** | Z-1 až Z-5 nižšie |
+| **Rozhodnutie** | nižšie |
+| **Obmedzenia** | jeden účastník, jedno sedenie — závery sa nezovšeobecňujú. Účastník nepatrí do cieľovej skupiny: laboratórne prístroje nepoužíva, v A je proxy za vývojára portálu a v B za študenta. `/docs` je nástroj vývojára, nie rozhranie pre študenta. B nebola prvé stretnutie so systémom (odchýlka 1) a chýba v nej rozhovor (odchýlka 3), takže o tom, ako nováčik chápe stavy a čo od systému čaká, hovorí málo. Slová pri „hotovo" sú parafráza, nie doslovný záznam (odchýlka 5) |
+
+### Odchýlky od protokolu (zapísané po vykonaní)
+
+1. **Poradie A → B** namiesto B → A. Pri B už účastník poznal z A vytvorenie,
+   potvrdenie a `reservation_id`.
+2. **Pred B sa dáta neresetovali.** B pracovala so spektrometrom, ktorý A
+   nepoužíva — výpis po B tým nie je ovplyvnený.
+3. **Rozhovor B (päť otázok) sa nevykonal.** Otázky sa pýtajú, ako si
+   účastník dnes zabezpečuje laboratórny prístroj a čo pritom potrebuje;
+   účastník s takými prístrojmi nepracuje a rezervácie nepozná, preto ich
+   moderátor vynechal a dal rovno kartu B. Metóda B tak nie je vykonaná
+   celá, iba jej praktická sonda, a porovnanie očakávaní z otázok 2 a 3 so
+   stavom chýba. C12 spĺňa metóda A.
+4. **Čas potvrdenia v B pozorovateľ nezapísal.** Termín rozhodnutia
+   (8. 12. 23:32) sa preto porovnal s časom vzniku rezervácie v databáze
+   (6. 12. 23:32) — zhoda na minútu, nie nezávislý údaj pozorovateľa.
+5. **Slová pri „hotovo" sa nezapísali doslova.** Zapísaná je parafráza
+   moderátora a odpovede na otázku, na kedy má študent prístroj.
+6. **Časy úloh pozorovateľ nezapisoval.** Odhad z časov v databáze a okamihov kontroly stavu (horné hranice): orientácia asi 2 min, A1 do 6 min (rezervácie vznikli 23:24, kontrola po hlásení 23:28:49), A2 asi 2 min (kontrola 23:30:29), B asi 5 min (vznik 23:32, kontrola 23:35:41). Limit 15 / 10 min nebol prekročený.
+7. **Karty a README *Operácie* dostal ako súbory na obrazovke** notebooku
+   tímu (každú kartu samostatne), nie vytlačené. Obsah je rovnaký ako
+   v `docs/c11-karty-ucastnika.md` a v README.
+
+### Zistenia
+
+| # | Zistenie | Ktoré tvrdenie podporuje alebo spochybňuje |
+| - | -------- | ------------------------------------------ |
+| Z-1 | **Časové pásmo.** V oboch úlohách s časom (A1, B) je rezervácia o hodinu neskôr, než chcel. Pražský čas zadal so `Z` z predvyplneného príkladu v `/docs`, čo znamená UTC; čo `Z` znamená, nevedel, a nesprávny čas nespozoroval ani v odpovedi (`10:00:00.795000Z`). Karta pritom uvádza, že časy sú v čase laboratória, UTC+01:00 | **Spochybňuje** deklarovanú funkciu Confirm z pohľadu používateľa: operácia funguje podľa špecifikácie (BR-01 — okamih s pásmom; výpis to potvrdzuje), ale cieľ „mať mikroskop 10–11" nový používateľ cez `/docs` nedosiahol a nevie o tom |
+| Z-2 | Kontrola dostupnosti iba s dátumom skončila `422 Input should have timezone info` a účastník ju vzdal | spochybňuje zrozumiteľnosť chybových odpovedí pre nováčika |
+| Z-3 | Žiadosť `PENDING_APPROVAL` a termín rozhodnutia pochopil; schváliť si ju sám nemohol (`403`). Chcel by vopred vedieť, ktoré prístroje schvaľovanie potrebujú, a dostať e-mail po schválení | **podporuje** BR-07 a AC-06 (termín v odpovedi pomohol pochopiť, že čaká — R-07); **potvrdzuje** I-01 z pohľadu používateľa (`TBD-03` oznámenia, `TBD-09` čítanie) |
+| Z-4 | Po vytvorení rezerváciu potvrdil „pre istotu", v `DRAFT` neostal. Vytvoril jednu rezerváciu navyše (opustený `DRAFT`, prístroj neblokuje). `reservation_id` dlhšie hľadal a nakoniec ho vzal z odpovede vytvorenia | podporuje poradie operácií v README; potvrdzuje chýbajúcu čítaciu operáciu (I-01) |
+| Z-5 | Zrušenie podľa ID z karty zvládol hneď | podporuje OP-04 |
+
+### Rozhodnutie
+
+- **Ponechať:** sémantiku času v API (okamih s pásmom podľa BR-01) — uložené
+  dáta sú správne a otestované; pravidlo BR-07; poradie vytvorenie →
+  potvrdenie.
+- **Zmeniť (navrhnuté, v tomto odovzdaní neimplementované):** (a) príklad
+  času v `/docs` s pásmom laboratória `+01:00` namiesto `Z`; (b) v README
+  *Operácie* a na kartách jedna veta, čo znamená `Z` a že čas sa zadáva
+  s `+01:00`; (c) chybová odpoveď pri čase bez pásma s príkladom správneho
+  zápisu. Testovaná a odovzdaná verzia ostáva 0.4.1, Z-1 je v
+  `SUBMISSION.md` priznané obmedzenie.
+- **Ďalej overiť:** po zmenách (a) a (b) zopakovať úlohu A1 s novým
+  účastníkom.
+- **I-01** ostáva otvorené — výsledok C12 ho potvrdzuje ako skutočnú potrebu
+  používateľa, nielen technickú medzeru.

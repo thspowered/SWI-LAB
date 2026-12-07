@@ -434,7 +434,7 @@ a `/docs`): A — pozorované úlohy, B — rozhovor so sondou, C — scenárov�
 akceptačné posúdenie, D — krátky pilot. Ktorá metóda sa vykoná na C12, určí
 cvičiaci; **výsledky sú do C12 prázdne (`NOT RUN`)**.
 
-- interný protokol tímu: [evidence, časť C11](docs/evidence-and-evolution.md#c11--plán-validácie-ad-príprava-výsledky-not-run)
+- interný protokol tímu: [evidence, časť C11](docs/evidence-and-evolution.md#c11--plán-validácie-ad)
 - karty pre účastníka (tlačia sa po jednej): [docs/c11-karty-ucastnika.md](docs/c11-karty-ucastnika.md)
 
 Príprava pred každým účastníkom a metódou:
@@ -465,6 +465,22 @@ Počas sedenia nespúšťaj `pytest` — tabuľky tej istej databázy zmaže.
 - [x] výsledky `NOT RUN`, žiadny PASS pred C12
 - [x] plán pod tagom `c11-plan-validacie` — merge commit PR #19 (`bad9a8d`)
 
+## C12 — Vykonaná validácia
+
+Plán C11 vykonaný 2026-12-06 s jedným účastníkom mimo tímu na kóde
+`ea55a6f` (0.4.1): úlohy A1 a A2 a praktická časť B. **A1 nesprávne
+presvedčenie** — rezervácia potvrdená, ale o hodinu neskôr, lebo čas bol
+zadaný so `Z` (UTC); **A2 úspech**; v B pochopil čakanie na vedúceho, čas
+opäť o hodinu inak. Záznam, odchýlky, zistenia a rozhodnutie:
+[evidence, časť C12](docs/evidence-and-evolution.md#c12--vykonaná-validácia);
+výpisy stavu a požiadavky: [docs/c12-vypisy.md](docs/c12-vypisy.md).
+
+## Záverečné odovzdanie
+
+Rozcestník k artefaktom C01–C12, stav produktu, deklarovaná dokončená
+funkcia (Confirm Reservation) a záverečné zhodnotenie:
+[SUBMISSION.md](SUBMISSION.md).
+
 ## Dokumentácia
 
 - [docs/specification.md](docs/specification.md) — špecifikácia správania, baseline v0.4
@@ -472,4 +488,5 @@ Počas sedenia nespúšťaj `pytest` — tabuľky tej istej databázy zmaže.
 - [docs/change-impact-c02.md](docs/change-impact-c02.md) — analýza dopadu zmeny (schvaľovanie)
 - [docs/intent-and-change.md](docs/intent-and-change.md) — Project Frame, future pressure, C08 Change Request `CR-08`
 - [docs/architecture-and-decisions.md](docs/architecture-and-decisions.md) — stack, vrstvy, rozhodnutia, architektúra C03 (ADR-01), detailed design C05
-- [docs/evidence-and-evolution.md](docs/evidence-and-evolution.md) — C01 spike, evidence C02, C03, C05, C07 (nálezy, register rizík), C08 (baseline, test cases), C09 (CI, release), C10 (prevádzka a logy), I-02 (meranie ADR-01) a C11 (plán validácie)
+- [docs/c06-posudok-hospoda-devs.md](docs/c06-posudok-hospoda-devs.md) — C06: náš posudok projektu tímu Hospoda Devs (2026-10-26, nálezy F1–F3)
+- [docs/evidence-and-evolution.md](docs/evidence-and-evolution.md) — C01 spike, evidence C02, C03, C05, C07 (nálezy, register rizík), C08 (baseline, test cases), C09 (CI, release), C10 (prevádzka a logy), I-02 (meranie ADR-01), C11 (plán validácie) a C12 (vykonaná validácia)
