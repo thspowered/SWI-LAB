@@ -49,10 +49,18 @@ sha256() {
 
 # --- 1. identita behu ------------------------------------------------------
 step "1/6 identita behu"
-echo "commit:   $(git rev-parse HEAD)"
+# Bez .git (rozbaleny ZIP z git archive) commit zistit nejde - verziu
+# urcuje tag v SUBMISSION.md.
+IN_GIT=0
+git rev-parse --git-dir > /dev/null 2>&1 && IN_GIT=1
+if [[ $IN_GIT -eq 1 ]]; then
+    echo "commit:   $(git rev-parse HEAD)"
+else
+    echo "commit:   nezisteny - adresar bez .git (napr. rozbaleny ZIP)"
+fi
 echo "python:   $("$PYTHON" -c 'import sys; print(sys.version.split()[0])')"
 echo "system:   $(uname -sm)"
-if [[ -n "$(git status --porcelain --untracked-files=no)" ]]; then
+if [[ $IN_GIT -eq 1 && -n "$(git status --porcelain --untracked-files=no)" ]]; then
     echo "POZOR:    pracovny strom ma necommitnute zmeny - artefakt nezodpoveda ziadnemu commitu"
 fi
 
@@ -118,10 +126,21 @@ kill "$APP_PID" 2>/dev/null || true; wait "$APP_PID" 2>/dev/null || true; APP_PI
 # pribudli commity iba s dokumentaciou. Identita produktu sa tak nemeni
 # zmenou README.
 # --no-isolation: pouzije setuptools z locku, nie najnovsi z PyPI.
+#
+# Bez .git (rozbaleny ZIP) sa cas zadava zvonka: SOURCE_DATE_EPOCH zo
+# SUBMISSION.md (cas commitu s kodom) - inak by wheel nebol ten isty.
 step "6/6 zostavenie artefaktu"
 rm -rf dist build src/*.egg-info
-echo "kod naposledy zmeneny v: $(git log -1 --format=%h -- src pyproject.toml)"
-SOURCE_DATE_EPOCH="$(git log -1 --format=%ct -- src pyproject.toml)" \
+if [[ $IN_GIT -eq 1 ]]; then
+    echo "kod naposledy zmeneny v: $(git log -1 --format=%h -- src pyproject.toml)"
+    SOURCE_DATE_EPOCH="$(git log -1 --format=%ct -- src pyproject.toml)"
+elif [[ -n "${SOURCE_DATE_EPOCH:-}" ]]; then
+    echo "bez .git: SOURCE_DATE_EPOCH=$SOURCE_DATE_EPOCH z prostredia"
+else
+    echo "bez .git treba zadat SOURCE_DATE_EPOCH - hodnota je v SUBMISSION.md, cast 1" >&2
+    exit 1
+fi
+SOURCE_DATE_EPOCH="$SOURCE_DATE_EPOCH" \
     "$PYTHON" -m build --wheel --no-isolation --outdir dist > /dev/null
 rm -rf build src/*.egg-info
 (

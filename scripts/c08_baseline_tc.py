@@ -472,20 +472,23 @@ def tc_03(client, run: int) -> Case:
 # --- beh ------------------------------------------------------------------
 
 
+def _git(*args: str) -> subprocess.CompletedProcess:
+    return subprocess.run(["git", *args], cwd=REPO, capture_output=True, text=True)
+
+
 def header() -> None:
-    head = subprocess.run(
-        ["git", "rev-parse", "--short", "HEAD"], cwd=REPO, capture_output=True, text=True
-    ).stdout.strip()
-    app_diff = subprocess.run(
-        ["git", "diff", "--quiet", BASELINE, "--", "src", "pyproject.toml",
-         "docker-compose.yml"], cwd=REPO
-    ).returncode
     print(f"cas behu (UTC):   {datetime.now(UTC):%Y-%m-%dT%H:%M:%SZ}")
-    dirty = subprocess.run(
-        ["git", "status", "--porcelain"], cwd=REPO, capture_output=True, text=True
-    ).stdout.strip()
-    print(f"HEAD:             {head}" + (" + necommitnute zmeny" if dirty else ""))
-    print(f"kod aplikacie:    {'= ' + BASELINE if app_diff == 0 else 'LISI SA od ' + BASELINE}")
+    if _git("rev-parse", "--git-dir").returncode != 0:
+        # rozbaleny ZIP z git archive - verziu urcuje tag v SUBMISSION.md
+        print("HEAD:             nezisteny (adresar bez .git)")
+        print("kod aplikacie:    nezisteny (adresar bez .git)")
+    else:
+        head = _git("rev-parse", "--short", "HEAD").stdout.strip()
+        app_diff = _git("diff", "--quiet", BASELINE, "--", "src", "pyproject.toml",
+                        "docker-compose.yml").returncode
+        dirty = _git("status", "--porcelain").stdout.strip()
+        print(f"HEAD:             {head}" + (" + necommitnute zmeny" if dirty else ""))
+        print(f"kod aplikacie:    {'= ' + BASELINE if app_diff == 0 else 'LISI SA od ' + BASELINE}")
     print(f"databaza:         {_masked(DATABASE_URL)}")
     print(f"aplikacia:        {BASE_URL}")
     print(f"den testu (UTC):  {DAY:%Y-%m-%d}")

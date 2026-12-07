@@ -17,7 +17,7 @@ ako medzera.
 - **Repozitár:** https://github.com/thspowered/SWI-LAB (verejný — PR,
   review, issues a behy CI sú dostupné tam)
 - **Odovzdaná verzia:** tag **`final-submission`** na merge commite
-  [PR #21](https://github.com/thspowered/SWI-LAB/pull/21) (`main`); ZIP je
+  [PR #22](https://github.com/thspowered/SWI-LAB/pull/22) (`main`); ZIP je
   obsah tohto tagu (`git archive`), bez histórie `.git`. Kód aplikácie
   **`ea55a6f`**, verzia **0.4.1**, od C10 nezmenený; wheel
   `swilab-0.4.1-py3-none-any.whl`, SHA256
@@ -31,6 +31,10 @@ ako medzera.
   `pytest`, `uvicorn swilab.main:app`). Celá kontrola ako v CI jedným
   príkazom `scripts/ci_check.sh` — README *C09 → Príkazy* (6 krokov: lock,
   testy, testy pri inom pásme, mutácie, test cases cez HTTP, wheel).
+  **Z rozbaleného ZIPu** (bez `.git`) sa čas zostavenia zadá zvonka — je to
+  čas commitu s kódom `ea55a6f`:
+  `SOURCE_DATE_EPOCH=1795368600 scripts/ci_check.sh`; wheel vyjde s tým
+  istým SHA256 ako vyššie.
 - **Testovacie dáta a konfigurácia:** jediná premenná `DATABASE_URL`
   (`.env.example` → `.env`); databáza PostgreSQL 16 z `docker-compose.yml`
   na porte 5433, bez volume (`ADR-02`). Testy si dáta zakladajú samé
