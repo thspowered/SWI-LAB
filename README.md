@@ -318,6 +318,14 @@ Skript skončí na prvom zlyhanom kroku a vypíše, ktorý to bol. Ak prostredie
 nezodpovedá locku, skončí už v kroku 1 — zelená na iných verziách by nič
 nedokazovala. Artefakt a jeho SHA256 nájdeš v `dist/` a `dist/SHA256SUMS`.
 
+Mimo git repozitára (rozbalený ZIP odovzdania) skript nezistí čas posledného
+commitu s kódom, preto ho treba zadať — hodnota pre odovzdanú verziu je
+v `SUBMISSION.md`, časť 1:
+
+```bash
+SOURCE_DATE_EPOCH=1795368600 scripts/ci_check.sh
+```
+
 **Obnova locku** — iba keď sa mení `pyproject.toml`, a vždy z čistého venv:
 
 ```bash
